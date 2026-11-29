@@ -648,7 +648,7 @@ body.hud-on .hud-score{transform:none}
 .bw-new{position:absolute;top:-4px;left:50%;transform:translateX(-50%);color:#ff4d4d;font-size:.72em;font-weight:900;line-height:1}
 .bw-strike{position:relative;display:inline-block;color:#ff8a8a}
 .bw-strike::after{content:'';position:absolute;left:-6px;right:-6px;top:50%;border-top:5px solid #ff2d2d;transform:rotate(-14deg);border-radius:3px}
-.bw-one{color:#ff3b3b;font-size:.7em;font-weight:900;vertical-align:super;margin-right:3px;text-shadow:0 0 8px rgba(255,60,60,.6)}
+.bw-one{color:#ff3b3b;font-size:1em;font-weight:inherit;vertical-align:baseline;display:inline-block;margin-right:0;text-shadow:0 0 8px rgba(255,60,60,.6)}
 .a-box .a-blocks{max-width:90px}
 #scr-select,#scr-win,#scr-locks,#scr-intro,#scr-duel{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
 .sel-wrap{position:relative!important;inset:auto!important;min-height:100%;height:auto!important;padding-bottom:70px!important;justify-content:flex-start!important}
@@ -657,6 +657,35 @@ body.hud-on .hud-score{transform:none}
 .card-wrap{padding-bottom:90px!important}
 @media (max-width:520px){.av-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}}
 .lb-nav{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;flex-wrap:wrap;z-index:5}.lb-nav a{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:15px}
+
+/* v3: borrow marks appear as the student does each step */
+.bw-new,.bw-strike,.bw-one{animation:bwpop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bwpop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.bw-new{animation-name:bwpopnew}
+@keyframes bwpopnew{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.opts .opt span:last-child{flex:1}
+
+/* v5: separate buttons for voice and sound effects */
+.hud-btns #bVoice .sl{display:none}
+.hud-btns #bVoice.off .sl{display:inline}
+.hud-btns #bVoice.off svg{stroke:#ff6b81}
+
+/* v6: addition regrouping with base-ten cubes */
+.bmat{display:flex;direction:ltr;justify-content:center;gap:18px;margin:8px auto 2px}
+.bz{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:120px}
+.bz-body{display:flex;align-items:flex-end;justify-content:center;gap:8px;min-height:104px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.22);width:100%}
+.bz-l{font-family:var(--disp);font-size:15px;color:#ffe27a}
+.bmat .cubes{display:grid;grid-template-rows:repeat(5,16px);grid-auto-flow:column;gap:3px}
+.bmat .cube{width:16px;height:16px}
+.tenbox{display:grid;grid-template-rows:repeat(5,16px);grid-auto-flow:column;gap:3px;padding:5px;border-radius:10px;border:3px solid #ffcf3f;background:rgba(255,207,63,.14);box-shadow:0 0 14px rgba(255,207,63,.7)}
+.tenbox.pulse{animation:tbpulse 1.1s ease-in-out infinite}
+@keyframes tbpulse{50%{box-shadow:0 0 26px rgba(255,207,63,1);transform:scale(1.05)}}
+.tenbox.fly{animation:tbfly .9s cubic-bezier(.2,1,.3,1) both}
+@keyframes tbfly{from{transform:translateX(150px) scale(1.15);opacity:.2}to{transform:none;opacity:1}}
+.tenbox .cube{background:linear-gradient(135deg,#ffe27a,#ff9f1c)}
+.bmat .cube.pop{animation:cubepop .4s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes cubepop{from{transform:scale(0)}to{transform:scale(1)}}
+.bz-q{font-family:var(--disp);font-size:2rem;color:rgba(255,255,255,.35);align-self:center;margin:auto}
 </style>
 </head>
 <body>
@@ -821,7 +850,8 @@ body.hud-on .hud-score{transform:none}
     <button id="bLessons" title="لوحة اختيار الدروس والإعدادات (الجمع والطرح)" style="position:relative"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/></svg><span class="hud-badge" id="hudLessonBadge">١١</span></button>
     <button id="bEditNames" title="تعديل أسماء الفرق والأبطال"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
     <button id="bLB" title="لوحة المتصدرين"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></button>
-    <button id="bSnd" title="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button id="bVoice" title="صوت المتكلم (تشغيل / كتم)"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg></button>
+    <button id="bSnd" title="المؤثرات الصوتية (تشغيل / كتم)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
     <button id="bFS" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     <button id="bReset" title="إعادة اللعبة"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg></button>
   </div>
@@ -911,7 +941,7 @@ const PCOL=['#2fb8ff','#ff4d73'];
 
 /* ================= SOUND (Web Audio, synthesized) ================= */
 const Snd={on:true,ac:null,master:null,noise:null,amb:null,
- init(){if(this.ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.ac=new AC();const comp=this.ac.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;this.master=this.ac.createGain();this.master.gain.value=.9;this.master.connect(comp);comp.connect(this.ac.destination);const len=Math.floor(this.ac.sampleRate*0.5),b=this.ac.createBuffer(1,len,this.ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;this.noise=b},
+ init(){if(this.ac)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.ac=new AC();const comp=this.ac.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;this.master=this.ac.createGain();this.master.gain.value=this.on?.9:0;this.master.connect(comp);comp.connect(this.ac.destination);const len=Math.floor(this.ac.sampleRate*0.5),b=this.ac.createBuffer(1,len,this.ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;this.noise=b},
  resume(){if(this.ac&&this.ac.state==='suspended')this.ac.resume()},
  ok(){return this.ac&&this.on},
  t(){return this.ac.currentTime},
@@ -1064,13 +1094,24 @@ function buildSteps(q){
  const o1=q.a%10,t1=Math.floor(q.a/10),o2=q.b%10,t2=Math.floor(q.b/10),n=S.set.choices;
  const steps=[];
  if(q.op==='+'){
-  const reg=o1+o2>=10;
-  steps.push({kind:'ones',label:'اجمع الآحاد: '+AR(o1)+' + '+AR(o2),ans:reg?o1+o2-10:o1+o2,choices:mkChoices(reg?o1+o2-10:o1+o2,n,0,9),carry:reg?1:0,onesBlocks:reg?o1+o2-10:o1+o2});
-  steps.push({kind:'tens',label:'اجمع العشرات'+(reg?' (ولا تنسَ العشرة الجديدة!)':''),ans:t1+t2+(reg?1:0),choices:mkChoices(t1+t2+(reg?1:0),n,0,9),carry:reg?1:0});
+  const reg=o1+o2>=10,sum=o1+o2;
+  steps.push({kind:'judge',label:'اجمع الآحاد '+AR(o1)+' + '+AR(o2)+': هل المجموع أكبر من ٩؟ هل توجد إعادة تجميع؟',ans:reg?1:0,choices:[1,0],texts:{1:'نعم، توجد إعادة تجميع',0:'لا، لا توجد إعادة تجميع'}});
+  if(reg){
+   steps.push({kind:'onessum',label:'اجمع الآحاد: '+AR(o1)+' + '+AR(o2)+' = كم؟',ans:sum,choices:mkChoices(sum,n,10,18)});
+   steps.push({kind:'regroup',label:'كوّن عشرة من المكعبات: كم مكعباً يبقى في منزلة الآحاد؟',ans:sum-10,choices:mkChoices(sum-10,n,0,9)});
+  }else{
+   steps.push({kind:'ones',label:'اجمع الآحاد: '+AR(o1)+' + '+AR(o2),ans:sum,choices:mkChoices(sum,n,0,9),carry:0,onesBlocks:sum});
+  }
+  steps.push({kind:'tens',label:'اجمع العشرات'+(reg?' (ولا تنسَ العشرة الجديدة!): '+AR(t1)+' + '+AR(t2)+' + ١':': '+AR(t1)+' + '+AR(t2)),ans:t1+t2+(reg?1:0),choices:mkChoices(t1+t2+(reg?1:0),n,0,9),carry:reg?1:0});
  }else{
-  const brw=o1<o2;
-  steps.push({kind:'ones',label:'اطرح الآحاد'+(brw?' بعد الاستلاف':''),ans:brw?o1+10-o2:o1-o2,choices:mkChoices(brw?o1+10-o2:o1-o2,n,0,9),carry:brw?-1:0,onesBlocks:brw?o1+10-o2:o1-o2});
-  steps.push({kind:'tens',label:'اطرح العشرات'+(brw?' (بعد ما استلفنا واحدة)':''),ans:t1-t2-(brw?1:0),choices:mkChoices(t1-t2-(brw?1:0),n,0,9),carry:brw?-1:0});
+  const brw=o1<o2,oo=brw?o1+10:o1,tt=brw?t1-1:t1;
+  steps.push({kind:'judge',label:'انظر إلى منزلة الآحاد: هل يوجد استلاف؟',ans:brw?1:0,choices:[1,0],texts:{1:'نعم، يوجد استلاف',0:'لا، لا يوجد استلاف'}});
+  if(brw){
+   steps.push({kind:'tensdec',label:'اشطب رقم العشرات واكتب فوقه الرقم الجديد: كم يصبح؟',ans:t1-1,choices:mkChoices(t1-1,n,0,9)});
+   steps.push({kind:'onesnew',label:'رقم الآحاد الصغير صار كم الآن بعد الاستلاف؟',ans:o1+10,choices:mkChoices(o1+10,n,10,19)});
+  }
+  steps.push({kind:'ones',label:'اطرح الآحاد: '+AR(oo)+' − '+AR(o2),ans:oo-o2,choices:mkChoices(oo-o2,n,0,9),carry:brw?-1:0,onesBlocks:oo-o2});
+  steps.push({kind:'tens',label:'اطرح العشرات: '+AR(tt)+' − '+AR(t2),ans:tt-t2,choices:mkChoices(tt-t2,n,0,9),carry:brw?-1:0});
  }
  const tot=q.op==='+'?q.a+q.b:q.a-q.b;
  steps.push({kind:'total',label:'اختر الناتج النهائي الذي بنيته بنفسك',ans:tot,choices:mkChoices(tot,n,10,99),carry:0});
@@ -1238,7 +1279,7 @@ async function duelSeq(tok){
  retrigger(st,'enter');Cam.set({x:0,y:0,z:-900,rx:0,ry:0});Cam.to({z:-420},900,'out');Snd.whoosh();
  await W(500,tok);Snd.boom(.7);shake(10);
  await W(1000,tok);
- let c,res;
+ let c,res,ties=0;
  while(true){
   hands.forEach((h,i)=>{h.classList.remove('revealed');setH(i,0)});
   const btnShoot=$('#btnShoot');
@@ -1261,6 +1302,7 @@ async function duelSeq(tok){
    await W(800,tok);
   }
   c=[rand(3),rand(3)];
+  if(ties>=3&&c[0]===c[1])c[1]=(c[0]+1+rand(2))%3; /* max 3 ties per round: the next throw is always decisive */
   const cn=$('#countNum');cn.textContent='!';retrigger(cn,'pop');$('#rpsCall').textContent='انطلق!';
   hands.forEach((h,i)=>{h.classList.remove('pump');setH(i,c[i]);retrigger(h,'revealed')});
   Snd.clash();flash(.7);shake(22);const m=center($('.duel-center'));FX.burst(m.x,m.y,{n:25,speed:12});FX.ring(m.x,m.y);
@@ -1268,7 +1310,7 @@ async function duelSeq(tok){
   st.classList.add('suspense');$('#rpsCall').textContent='...';Cam.to({z:-260},1500);Snd.heartbeat();
   await W(750,tok);Snd.heartbeat();await W(850,tok);
   st.classList.remove('suspense');res=judgeRPS(c[0],c[1]);
-  if(res===-1){$('#rpsCall').textContent='تعادل! 🤝';const r=$('#duelResult');r.textContent='تعادل! مواجهة جديدة...';retrigger(r,'show');Snd.tie();await W(1700,tok);r.classList.remove('show');Cam.to({z:-420},500);continue}
+  if(res===-1){ties++;window.__ties=ties;$('#rpsCall').textContent='تعادل! 🤝';const r=$('#duelResult');r.textContent='تعادل! مواجهة جديدة...';retrigger(r,'show');Snd.tie();await W(1700,tok);r.classList.remove('show');Cam.to({z:-420},500);continue}
   break;
  }
  const w=res;S.winner=w;
@@ -1344,18 +1386,34 @@ async function lockSeq(tok,i){
 /* ================= CHALLENGE CARD ================= */
 /* ================= CHALLENGE CARD (arithmetic stepped flow) ================= */
 /* الصوت: عبر js/speech.js المشترك (صوت المتصفح بالعربية السعودية، أو ElevenLabs إذا خُزِّن مفتاح في صفحة الإعدادات) */
-function speak(text){try{if(window.PlatformSpeech)window.PlatformSpeech.speak(text)}catch(e){}}
+const LBV={off:(function(){try{return localStorage.getItem('lb_voice_off')==='1'}catch(e){return false}})()};
+function speak(text){if(LBV.off)return;try{if(window.PlatformSpeech)window.PlatformSpeech.speak(text)}catch(e){}}
 function blocksHTML(units,rods){let s='';for(let i=0;i<(rods||0);i++)s+='<span class="rod"></span>';for(let i=0;i<units;i++)s+='<span class="unit"></span>';return s}
+function matHTML(C){
+ if(!C.mat)return '';
+ const fresh=!!C.matFresh,n=C.matN||0,cube=(i,p)=>`<i class="cube${p?' pop':''}" style="animation-delay:${i*.05}s"></i>`;
+ let ones,tens;
+ if(C.mat===1){
+  const rest=Math.max(0,n-10);
+  ones=`<div class="tenbox pulse">${Array.from({length:10},(_,i)=>cube(i,fresh)).join('')}</div><div class="cubes">${Array.from({length:rest},(_,i)=>cube(10+i,fresh)).join('')}</div>`;
+  tens='<span class="bz-q">؟</span>';
+ }else{
+  const rest=Math.max(0,n-10);
+  ones=`<div class="cubes">${Array.from({length:rest},(_,i)=>cube(i,false)).join('')}</div>`;
+  tens=`<div class="tenbox${fresh?' fly':''}">${Array.from({length:10},()=>cube(0,false)).join('')}</div>`;
+ }
+ return `<div class="bmat"><div class="bz"><div class="bz-body">${tens}</div><div class="bz-l">عشرات</div></div><div class="bz"><div class="bz-body">${ones}</div><div class="bz-l">آحاد</div></div></div>`;
+}
 function arithHTML(q,st){
  const C=S.cur,o1=q.a%10,t1=Math.floor(q.a/10),o2=q.b%10,t2=Math.floor(q.b/10);
- const cur=st?st.kind:null,sub=q.op!=='+',brw=sub&&o1<o2;
- const topT=brw?`<span class="bw-new">${AR(t1-1)}</span><span class="bw-strike">${AR(t1)}</span>`:`${C.carry>0?'<span class="carry-badge on">١</span>':''}${AR(t1)}`;
- const topO=brw?`<span class="bw-one">١</span>${AR(o1)}`:AR(o1);
+ const cur=st?st.kind:null,sub=q.op!=='+',showT=!!C.bwT,showO=!!C.bwO,hlJ=cur==='judge',hlT=cur==='tensdec',hlO=cur==='onesnew';
+ const topT=showT?`<span class="bw-new">${AR(t1-1)}</span><span class="bw-strike">${AR(t1)}</span>`:`${C.carry>0?'<span class="carry-badge on">١</span>':''}${AR(t1)}`;
+ const topO=showO?`<span class="bw-one">١</span>${AR(o1)}`:AR(o1);
  return `<div class="a-box"><div class="arith"><div class="a-blocks" id="onesBlocks">${C.onesBlocks||''}</div><div class="a-grid">
- <div class="a-cell t r1">${topT}</div><div class="a-cell o r1">${topO}</div><div class="a-cell s r1"></div>
- <div class="a-cell t r2">${AR(t2)}</div><div class="a-cell o r2">${AR(o2)}</div><div class="a-cell s r2 op">${sub?'−':'+'}</div>
- <div class="a-cell t res ${cur==='tens'?'cur':''}">${C.resT||'؟'}</div><div class="a-cell o res ${cur==='ones'?'cur':''}">${C.resO||'؟'}</div><div class="a-cell s"></div>
- </div><div class="a-blocks" id="tensBlocks">${C.tensBlocks||''}</div></div></div>`;
+ <div class="a-cell t r1 ${hlT?'cur':''}">${topT}</div><div class="a-cell o r1 ${hlJ||hlO?'cur':''}">${topO}</div><div class="a-cell s r1"></div>
+ <div class="a-cell t r2">${AR(t2)}</div><div class="a-cell o r2 ${hlJ?'cur':''}">${AR(o2)}</div><div class="a-cell s r2 op">${sub?'−':'+'}</div>
+ <div class="a-cell t res ${cur==='tens'?'cur':''}">${C.resT||'؟'}</div><div class="a-cell o res ${cur==='ones'||cur==='onessum'||cur==='regroup'?'cur':''}">${C.resO||'؟'}</div><div class="a-cell s"></div>
+ </div><div class="a-blocks" id="tensBlocks">${C.tensBlocks||''}</div></div>${matHTML(C)}</div>`;
 }
 function showCard(from){
  const {card:c,lock:L}=S.cur,T=TYPES.math;S.cur.qs=c.qs;
@@ -1395,14 +1453,14 @@ function renderQuestion(){
  const C=S.cur,q=C.qs[C.qIndex];
  q.steps=buildSteps(q);
  if(!S.set.stepped)q.steps=q.steps.filter(s=>s.kind==='total');
- C.stepIndex=0;C.stealed=false;C.carry=0;C.resO='';C.resT='';C.onesBlocks='';C.tensBlocks='';
+ C.stepIndex=0;C.stealed=false;C.carry=0;C.bwT=false;C.bwO=false;C.resO='';C.resT='';C.onesBlocks='';C.tensBlocks='';C.mat=0;C.matN=0;C.matFresh=false;
  $('#cfQ').innerHTML=arithHTML(q,null);
  renderStep();
 }
 function renderStep(){
  const C=S.cur,q=C.qs[C.qIndex],st=q.steps[C.stepIndex];
- $('#cfQ').innerHTML=arithHTML(q,st);
- $('#cfAns').innerHTML=`<div class="qprog">السؤال ${AR(C.qIndex+1)} من ${AR(C.qs.length)} • الخطوة ${AR(C.stepIndex+1)} من ${AR(q.steps.length)}</div><div class="step-label">${st.label}</div><div class="opts">${st.choices.map((v,j)=>`<button class="opt" data-v="${v}" style="animation-delay:${j*.08}s"><span class="L">${'أبجد'[j]}</span><span>${AR(v)}</span></button>`).join('')}</div>`;
+ $('#cfQ').innerHTML=arithHTML(q,st);C.matFresh=false;
+ $('#cfAns').innerHTML=`<div class="qprog">السؤال ${AR(C.qIndex+1)} من ${AR(C.qs.length)} • الخطوة ${AR(C.stepIndex+1)} من ${AR(q.steps.length)}</div><div class="step-label">${st.label}</div><div class="opts">${st.choices.map((v,j)=>`<button class="opt" data-v="${v}" style="animation-delay:${j*.08}s"><span class="L">${'أبجد'[j]}</span><span>${st.texts?st.texts[v]:AR(v)}</span></button>`).join('')}</div>`;
  $$('#cfAns .opt').forEach(b=>b.onclick=()=>stepAnswer(+b.dataset.v,b));
  Timer.start(S.set.time,()=>stepAnswer(-999,null));
 }
@@ -1415,6 +1473,10 @@ function stepAnswer(v,btn){
   Snd.correct();speak('أحسنت يا '+S.players[C.ans].hero+'!');
   if(st.kind==='ones'){C.resO=AR(st.ans);C.carry=st.carry||0;C.onesBlocks=blocksHTML(st.onesBlocks||0,0);if(st.carry>0)C.tensBlocks=blocksHTML(0,1)}
   if(st.kind==='tens'){C.resT=AR(st.ans)}
+  if(st.kind==='onessum'){C.mat=1;C.matN=st.ans;C.matFresh=true}
+  if(st.kind==='regroup'){C.mat=2;C.resO=AR(st.ans);C.carry=1;C.matFresh=true}
+  if(st.kind==='tensdec')C.bwT=true;
+  if(st.kind==='onesnew')C.bwO=true;
   C.stepIndex++;
   if(C.stepIndex>=q.steps.length){award(C.ans,C.reward,btn,true);C.score++;setTimeout(nextQuestion,900)}
   else setTimeout(renderStep,650);
@@ -1503,7 +1565,11 @@ function init(){
  $('#namesSave').onclick=saveNames;
  $('#namesClose').onclick=()=>$('#namesModal').classList.remove('on');
  $('#bLB').onclick=openLB;$('#lbClose').onclick=()=>$('#lbModal').classList.remove('on');
- $('#bSnd').onclick=()=>{Snd.init();const on=Snd.toggle();$('#bSnd').classList.toggle('off',!on);$('#bSnd .w').style.display=on?'':'none'};
+ const paintSnd=on=>{$('#bSnd').classList.toggle('off',!on);$('#bSnd .w').style.display=on?'':'none'};
+ try{if(localStorage.getItem('lb_sfx_off')==='1'){Snd.on=false;paintSnd(false)}}catch(e){}
+ $('#bSnd').onclick=()=>{Snd.init();const on=Snd.toggle();paintSnd(on);try{localStorage.setItem('lb_sfx_off',on?'0':'1')}catch(e){}};
+ $('#bVoice').classList.toggle('off',LBV.off);
+ $('#bVoice').onclick=()=>{LBV.off=!LBV.off;$('#bVoice').classList.toggle('off',LBV.off);try{localStorage.setItem('lb_voice_off',LBV.off?'1':'0')}catch(e){}if(LBV.off){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}};
  $('#bFS').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
  $('#bReset').onclick=()=>$('#resetModal').classList.add('on');
  $('#resetNo').onclick=()=>$('#resetModal').classList.remove('on');
@@ -1523,7 +1589,7 @@ function init(){
  rebuildDeck();
  updateLessonsUI();
  $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
- addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('on'));if(e.key==='f'||e.key==='F')$('#bFS').click();if(e.key==='m'||e.key==='M')$('#bSnd').click()});
+ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('on'));if(e.key==='f'||e.key==='F')$('#bFS').click();if(e.key==='m'||e.key==='M')$('#bSnd').click();if(e.key==='v'||e.key==='V')$('#bVoice').click()});
 }
 init();
 
