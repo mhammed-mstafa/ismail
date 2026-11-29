@@ -36,7 +36,7 @@ package manager (do not add one unless asked).
 5. **Never change an existing game's `storagePrefix`** — it would orphan the teacher's saved students and results.
 6. **Shared CSS goes in `style.css`**; do not redefine shared classes in a page. A game's own CSS uses the design tokens (no hard-coded colours),
    sets its accent `--game` (its island's colour), has no inline font sizes or body background, and every game sets `emoji` in `mount` (same as its island).
-7. **No secrets in the repo.** The optional ElevenLabs key is stored only in the teacher's browser via `settings.html` (see known-issues).
+7. **No secrets in the repo.** The shared ElevenLabs key lives only in the Vercel environment variable `ELEVENLABS_API_KEY`, read by `api/tts.js`. A personal key may be stored in the browser via `settings.html`.
 8. Libraries (confetti, XLSX) are loaded by the shell; don't add `<script>` tags for them in games.
 9. Keep docs in sync: if you change the shell's or common.js's behaviour or API, update the matching file in `docs/` in the same change.
    Likewise for the landing page: changes to its structure, sounds, quiz or island recipe go in [docs/landing-page.md](docs/landing-page.md).
