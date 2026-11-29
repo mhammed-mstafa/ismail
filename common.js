@@ -108,62 +108,16 @@ function loadFromLocalStorage(studentsKey, resultsKey) {
   }
 }
 
-/* ===== دوال الصوت (ElevenLabs) ===== */
-const ELEVENLABS_API_KEY = "sk_556898af74b1dec110fc164bfbfa389cebdcd3063fe3f6de";
-// const ELEVENLABS_API_KEY = "sk_d74b0f18fc5eedf41e6576f45cca73d6d0ccca10b8c9eeb4";
-// const ELEVENLABS_API_KEY = "sk_6f5a7bac90bd71e376824ac11425aeaf33a817fe98c55fc0";
-// const VOICE_ID_HAYTHAM = "IES4nrmZdUBHByLBde0P"; // haytham Arabic
-const VOICE_ID_DEFAULT = "JBFqnCBsd6RMkjVDRZzb";
-
-/**
- * توليد صوت باستخدام ElevenLabs API
- */
-async function generateVoice(text, voiceId = VOICE_ID_DEFAULT) {
-  const player = document.getElementById("player");
-  if (!text.trim()) {
-    console.warn("لا يوجد نص لتحويله إلى صوت");
-    return;
-  }
-
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`;
-  const body = {
-    text: text,
-    model_id: "eleven_multilingual_v2",
-    voice_settings: {
-      stability: 0.5,
-      similarity_boost: 0.7
-    }
-  };
-
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "xi-api-key": ELEVENLABS_API_KEY
-      },
-      body: JSON.stringify(body)
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const audioBlob = await response.blob();
-    const audioUrl = URL.createObjectURL(audioBlob);
-    player.src = audioUrl;
-    await player.play();
-  } catch (error) {
-    console.error("خطأ في توليد الصوت:", error);
-  }
-}
+/* ===== دوال الصوت =====
+ * الصوت يمر عبر js/speech.js (window.PlatformSpeech): صوت المتصفح بالعربية السعودية افتراضيًا،
+ * وElevenLabs فقط إذا خزّن المعلم مفتاحًا في المتصفح من صفحة settings.html. لا يوجد أي مفتاح في الكود. */
 
 /**
  * تشغيل النص كصوت (إذا كان الصوت مفعلاً)
  */
 async function speak(text, voiceId) {
-  if (soundOn && text) {
-    await generateVoice(text, voiceId);
+  if (soundOn && text && window.PlatformSpeech) {
+    await window.PlatformSpeech.speak(text, voiceId);
   }
 }
 

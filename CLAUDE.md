@@ -16,6 +16,7 @@ package manager (do not add one unless asked).
 
 - `index.html` — landing page: an illustrated sea map with one island per game, a live "try it yourself" question,
   an example podium and sound effects. Inline component CSS (it does not use `style.css`); see [docs/landing-page.md](docs/landing-page.md).
+- `settings.html` — speech settings (optional ElevenLabs key stored in the browser). `js/speech.js` — shared speech helper.
 - `credits.html` — attribution for the animated emoji / icons (linked from the landing footer; keep that link).
 - `tokens.css` — the design tokens (colours, fonts, spacing) shared by the landing page and every game: the "sea map" look.
 - `js/` (`sfx.js`, `animated-emoji.js` for landing + games; `home-demo.js` landing only), `vendor/` (lottie, Phosphor icons), `imgs/emoji/*.json` (animated emoji).
@@ -35,7 +36,7 @@ package manager (do not add one unless asked).
 5. **Never change an existing game's `storagePrefix`** — it would orphan the teacher's saved students and results.
 6. **Shared CSS goes in `style.css`**; do not redefine shared classes in a page. A game's own CSS uses the design tokens (no hard-coded colours),
    sets its accent `--game` (its island's colour), has no inline font sizes or body background, and every game sets `emoji` in `mount` (same as its island).
-7. **No secrets in the repo.** (Known exception: the ElevenLabs key already in `common.js` — see known-issues; don't spread it.)
+7. **No secrets in the repo.** The optional ElevenLabs key is stored only in the teacher's browser via `settings.html` (see known-issues).
 8. Libraries (confetti, XLSX) are loaded by the shell; don't add `<script>` tags for them in games.
 9. Keep docs in sync: if you change the shell's or common.js's behaviour or API, update the matching file in `docs/` in the same change.
    Likewise for the landing page: changes to its structure, sounds, quiz or island recipe go in [docs/landing-page.md](docs/landing-page.md).

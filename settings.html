@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إعدادات الصوت - الأستاذ إسماعيل مصطفى</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Alexandria:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--f-body); font-size: 1.1rem; line-height: 1.8; color: var(--ink); background: var(--sky); min-height: 100vh; padding: 2rem 1rem 4rem; }
+    main { width: min(100%, 44rem); margin-inline: auto; display: grid; gap: 1.25rem; }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+    .back { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; justify-self: start; border-radius: 999px; background: var(--white); font-weight: 600; text-decoration: none; }
+    h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.25rem, 1.5rem + 3vw, 3.25rem); line-height: 1.2; }
+    .card { background: var(--sand); border-radius: 1.25rem; padding: 1.25rem; display: grid; gap: 0.9rem; }
+    .card h2 { font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; line-height: 1.4; }
+    .card p, .note { color: var(--ink-soft); font-size: 1rem; }
+    label { font-weight: 600; display: block; margin-bottom: 0.25rem; }
+    input { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.9rem; border-radius: 0.9rem; border: 2px solid var(--ink); background: var(--white); font: inherit; direction: ltr; text-align: left; }
+    .row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    button { min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; border: 0; background: var(--ink); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
+    button.alt { background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
+    .status { min-height: 1.6rem; font-weight: 600; }
+    .state { display: inline-block; padding: 0.15rem 0.8rem; border-radius: 999px; background: var(--white); font-weight: 700; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <a class="back" href="index.html">العودة للرئيسية</a>
+    <h1>إعدادات الصوت</h1>
+
+    <section class="card" aria-labelledby="h-default">
+      <h2 id="h-default">الصوت الافتراضي</h2>
+      <p>تقرأ الألعاب الأسماء والتشجيع بصوت المتصفح بالعربية (السعودية)، ولا يحتاج إلى أي مفتاح أو اشتراك.</p>
+      <div class="row"><button type="button" id="testBrowser">جرّب صوت المتصفح</button></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-eleven">
+      <h2 id="h-eleven">صوت ElevenLabs (اختياري)</h2>
+      <p>إن أردت صوتًا أجود، ضع مفتاح ElevenLabs الخاص بك هنا. يُحفظ المفتاح في هذا المتصفح فقط ولا يُرسل إلى أي مكان إلا إلى ElevenLabs نفسها عند القراءة، ولا يُخزَّن في موقع المنصة. وإن فشل الطلب تعود اللعبة تلقائيًا إلى صوت المتصفح.</p>
+      <p>الحالة: <span class="state" id="state">لا يوجد مفتاح</span></p>
+      <div>
+        <label for="apiKey">مفتاح ElevenLabs</label>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk_...">
+      </div>
+      <div>
+        <label for="voiceId">معرّف الصوت (اختياري)</label>
+        <input id="voiceId" type="text" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row">
+        <button type="button" id="save">حفظ</button>
+        <button type="button" class="alt" id="testEleven">جرّب الصوت</button>
+        <button type="button" class="alt" id="clear">حذف المفتاح</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="note">يعمل المفتاح على هذا الجهاز والمتصفح فقط؛ أعد إدخاله إن استخدمت جهازًا آخر. لا تشارك المفتاح مع أحد.</p>
+    </section>
+  </main>
+
+  <script src="js/speech.js"></script>
+  <script>
+    (function () {
+      var P = window.PlatformSpeech;
+      var $ = function (id) { return document.getElementById(id); };
+      var say = function (t) { $('status').textContent = t; };
+      function paint() {
+        $('state').textContent = P.hasKey() ? 'المفتاح محفوظ في هذا المتصفح' : 'لا يوجد مفتاح';
+        $('voiceId').placeholder = P.DEFAULT_VOICE_ID;
+        var v = P.getVoiceId();
+        $('voiceId').value = v === P.DEFAULT_VOICE_ID ? '' : v;
+        $('apiKey').value = '';
+      }
+      $('save').addEventListener('click', function () {
+        var k = $('apiKey').value.trim();
+        if (!k && !P.hasKey()) { say('اكتب المفتاح أولًا.'); return; }
+        if (!k) { P.saveSettings(localStorage.getItem('elevenlabs_api_key') || '', $('voiceId').value); say('تم حفظ معرّف الصوت.'); paint(); return; }
+        say(P.saveSettings(k, $('voiceId').value) ? 'تم الحفظ في هذا المتصفح.' : 'تعذّر الحفظ: التخزين في المتصفح معطّل.');
+        paint();
+      });
+      $('clear').addEventListener('click', function () { P.clearKey(); say('تم حذف المفتاح.'); paint(); });
+      $('testBrowser').addEventListener('click', function () { P.speakBrowser('أحسنت يا بطل! هذا صوت المتصفح.'); });
+      $('testEleven').addEventListener('click', async function () {
+        if (!P.hasKey()) { say('لا يوجد مفتاح محفوظ.'); return; }
+        say('جارٍ التجربة...');
+        P.speak('أحسنت يا بطل! هذا صوت ElevenLabs.');
+        say('إن لم تسمع الصوت فالمفتاح غير صالح أو لا يوجد رصيد؛ تعود الألعاب إلى صوت المتصفح تلقائيًا.');
+      });
+      paint();
+    })();
+  </script>
+</body>
+
+</html>

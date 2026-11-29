@@ -36,6 +36,7 @@
   /* Libraries are loaded without blocking the first paint; they are only needed on first use. */
   function loadLibs() {
     LIBS.forEach(src => addScript(src));
+    addScript(ROOT_URL + 'js/speech.js');                   // speech helper (window.PlatformSpeech)
     addScript(ROOT_URL + 'js/sfx.js');                      // win / lose / start sounds (window.Sfx)
     addScript(ROOT_URL + 'vendor/lottie_light.min.js', () =>   // animated emoji (window.AnimatedEmoji)
       addScript(ROOT_URL + 'js/animated-emoji.js'));
