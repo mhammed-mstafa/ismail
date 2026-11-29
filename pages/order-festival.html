@@ -221,6 +221,7 @@
 
     <div id="confetti-container"></div>
 
+    <script src="../js/speech.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             if (typeof pdfjsLib !== 'undefined') {
@@ -256,6 +257,7 @@
         }
 
         function speakText(text, callback) {
+            if (window.PlatformSpeech) { window.PlatformSpeech.speakThen(text, callback); return; }
             if (!('speechSynthesis' in window)) { if(callback) callback(); return; }
             window.speechSynthesis.cancel(); 
             const utterance = new SpeechSynthesisUtterance(text); 
