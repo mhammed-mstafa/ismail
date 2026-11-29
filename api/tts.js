@@ -8,6 +8,37 @@ const DEFAULT_VOICE_ID = 'JBFqnCBsd6RMkjVDRZzb';
 const ALLOWED_VOICES = new Set([DEFAULT_VOICE_ID, 'IES4nrmZdUBHByLBde0P']);
 const MAX_CHARS = 400;
 
+// Best-effort rate limits, kept in memory per serverless instance (they reset on cold start and are not shared
+// between instances, so they cap abuse but are not exact). A school may share one IP, so the per-IP limits are generous.
+const PER_IP_PER_MIN = 40;
+const PER_IP_PER_DAY = 1500;
+const GLOBAL_PER_DAY = 6000;
+const hits = new Map(); // ip -> { min: {t, n}, day: {t, n} }
+const globalDay = { t: 0, n: 0 };
+
+function clientIp(req) {
+  const xf = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return xf || String(req.headers['x-real-ip'] || '') || 'unknown';
+}
+
+/** Returns true when the request is allowed (and counts it). */
+function allow(ip, now) {
+  const dayStart = Math.floor(now / 86400000), minStart = Math.floor(now / 60000);
+  if (globalDay.t !== dayStart) { globalDay.t = dayStart; globalDay.n = 0; }
+  if (globalDay.n >= GLOBAL_PER_DAY) return false;
+  let h = hits.get(ip);
+  if (!h) {
+    if (hits.size > 5000) hits.clear(); // keep memory bounded
+    h = { min: { t: minStart, n: 0 }, day: { t: dayStart, n: 0 } };
+    hits.set(ip, h);
+  }
+  if (h.min.t !== minStart) { h.min.t = minStart; h.min.n = 0; }
+  if (h.day.t !== dayStart) { h.day.t = dayStart; h.day.n = 0; }
+  if (h.min.n >= PER_IP_PER_MIN || h.day.n >= PER_IP_PER_DAY) return false;
+  h.min.n++; h.day.n++; globalDay.n++;
+  return true;
+}
+
 function originAllowed(req) {
   const origin = req.headers.origin || '';
   if (!origin) return true; // same-origin GET-less fetches may omit it
@@ -22,6 +53,7 @@ module.exports = async function handler(req, res) {
   if (!originAllowed(req)) return res.status(403).json({ error: 'forbidden_origin' });
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) return res.status(503).json({ error: 'not_configured' });
+  if (!allow(clientIp(req), Date.now())) { res.setHeader('Retry-After', '60'); return res.status(429).json({ error: 'rate_limited' }); }
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
