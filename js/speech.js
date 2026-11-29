@@ -2,7 +2,9 @@
  * Shared speech helper (window.PlatformSpeech). No API key lives in the repo.
  *
  *  - Default: the browser's speechSynthesis, Arabic (ar-SA), a male voice when the device has one.
- *  - Optional: ElevenLabs text-to-speech, ONLY when the teacher has stored a key in this browser
+ *  - Server voice: POST /api/tts (Vercel function holding ELEVENLABS_API_KEY as an environment variable). Works on any
+ *    device with no setup. Used first when the teacher has no personal key in this browser.
+ *  - Optional: ElevenLabs text-to-speech with a personal key, ONLY when the teacher has stored a key in this browser
  *    (settings.html saves it to localStorage). If the request fails (bad key, no credit, offline), it falls back to
  *    the browser voice, so speech never goes silent because of the key.
  *
@@ -15,6 +17,7 @@
   var DEFAULT_VOICE_ID = 'JBFqnCBsd6RMkjVDRZzb';
   var arVoice = null;
   var audioEl = null;
+  var proxyDown = false; // set after a failed /api/tts so later phrases go straight to the next fallback
 
   function store(name, value) {
     try {
@@ -35,7 +38,7 @@
   if ('speechSynthesis' in window) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
 
   /** Speak with the browser voice (ar-SA). Never throws. */
-  function speakBrowser(text) {
+  function speakBrowser(text, onend) {
     try {
       if (!text || !('speechSynthesis' in window)) return;
       if (!arVoice) pickVoice();
@@ -43,6 +46,7 @@
       var u = new SpeechSynthesisUtterance(text);
       if (arVoice) u.voice = arVoice;
       u.lang = 'ar-SA'; u.rate = 0.95; u.pitch = 0.9;
+      if (onend) u.onend = onend;
       window.speechSynthesis.speak(u);
     } catch (e) { /* speech is optional */ }
   }
@@ -69,15 +73,49 @@
     }
   }
 
+  /** Speak through the site's own /api/tts proxy (server holds the key). Resolves true when audio played. */
+  async function speakProxy(text, voiceId) {
+    if (proxyDown || !window.fetch || location.protocol === 'file:') return false;
+    try {
+      var res = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text, voiceId: voiceId || DEFAULT_VOICE_ID })
+      });
+      if (!res.ok) { if (res.status === 404 || res.status === 503 || res.status === 405) proxyDown = true; throw new Error('HTTP ' + res.status); }
+      var blob = await res.blob();
+      if (!audioEl) { audioEl = document.createElement('audio'); audioEl.hidden = true; document.body.appendChild(audioEl); }
+      audioEl.src = URL.createObjectURL(blob);
+      await audioEl.play();
+      return true;
+    } catch (e) {
+      console.warn('Server voice failed, using the browser voice:', e && e.message);
+      return false;
+    }
+  }
+
   /** speak(text, voiceId?)  voiceId only matters when a key is stored. Callers check their own sound switch first. */
-  async function speak(text, voiceId) {
+  var lastWasAudio = false;
+  async function speak(text, voiceId, onend) {
+    lastWasAudio = false;
     if (!text || !String(text).trim()) return;
-    if (load(KEY_NAME)) { if (await speakEleven(text, voiceId)) return; }
-    speakBrowser(text);
+    if (load(KEY_NAME)) { if (await speakEleven(text, voiceId)) { lastWasAudio = true; if (onend) audioEl.onended = onend; return; } }
+    else if (await speakProxy(text, voiceId)) { lastWasAudio = true; if (onend) audioEl.onended = onend; return; }
+    speakBrowser(text, onend);
+  }
+
+  /** speakThen(text, callback, voiceId?)  speaks, then calls callback once when done (with a time-out safety net). */
+  function speakThen(text, callback, voiceId) {
+    var done = false;
+    function fin() { if (!done) { done = true; if (callback) callback(); } }
+    setTimeout(fin, String(text || '').length * 150 + 4000);
+    if (!text) return fin();
+    speak(text, voiceId, fin).catch(fin);
   }
 
   window.PlatformSpeech = {
     speak: speak,
+    speakThen: speakThen,
     speakBrowser: speakBrowser,
     hasKey: function () { return !!load(KEY_NAME); },
     getVoiceId: function () { return load(VOICE_NAME) || DEFAULT_VOICE_ID; },
