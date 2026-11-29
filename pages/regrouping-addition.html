@@ -155,6 +155,14 @@ const game = GameShell.mount({
         </select>
       </div>
       <div class="group">
+        <label class="label" for="perRound">عدد الأسئلة في الجولة:</label>
+        <select id="perRound">
+          <option value="1" selected>١</option>
+          <option value="2">٢</option><option value="3">٣</option><option value="4">٤</option><option value="5">٥</option>
+          <option value="6">٦</option><option value="7">٧</option><option value="8">٨</option><option value="9">٩</option><option value="10">١٠</option>
+        </select>
+      </div>
+      <div class="group">
         <label class="checkbox-option">
           <input type="checkbox" id="stepped" checked>
           <span>خطوة بخطوة (آحاد ← إعادة تجميع ← عشرات ← ناتج)</span>
@@ -180,16 +188,28 @@ const game = GameShell.mount({
     </div>`,
   intro: 'اجمع عددين من رقمين خطوة بخطوة: الآحاد أولاً، ثم أعد تجميع عشر آحاد إلى عشرة واحدة عند الحاجة!',
   exportFilename: 'regrouping_addition_results.xlsx',
+  onStart() { if (!continuing) { qTotal = +document.getElementById('perRound').value || 1; qIndex = 0; } },
   newRound(ctx, { counted }) {
     startRound(ctx, counted);
   },
 });
 
-/* صوت رجل عربي (هيثم) لقراءة أسماء الطلاب في التشجيع — لهذه اللعبة فقط */
+/* صوت هذه اللعبة: صوت المتصفح بالعربية افتراضيًا (من js/speech.js)؛ وإن خُزِّن مفتاح ElevenLabs في الإعدادات يُستخدم صوت هيثم */
 const HAYTHAM_VOICE = 'IES4nrmZdUBHByLBde0P';
 if (typeof speak === 'function') {
-  const _speakWithDefault = speak;
-  window.speak = (text) => _speakWithDefault(text, HAYTHAM_VOICE);
+  const _speakShared = speak;
+  window.speak = (text) => _speakShared(text, HAYTHAM_VOICE);
+}
+
+/* لوحة الصدارة بالأرقام التي يختارها المعلم (هندية/عربية) — لهذه اللعبة فقط */
+if (typeof updateResultsTable === 'function') {
+  const _updateTable = updateResultsTable;
+  window.updateResultsTable = function () {
+    _updateTable();
+    document.querySelectorAll('#resultsTable tbody tr').forEach(tr => {
+      [...tr.cells].slice(1).forEach(td => { const t = td.textContent.trim(); if (t !== '' && !isNaN(parseFloat(t))) td.textContent = toArabicNumber(t); });
+    });
+  };
 }
 
 /* شاشة الفائزين: تاج للمركز الأول فقط — لهذه اللعبة فقط */
@@ -237,6 +257,7 @@ let step = 0;           // 0 آحاد، 1 إعادة تجميع، 2 عشرات،
 let onesCell = null;    // رقم الآحاد المكتوب في صف الناتج
 let tensCell = null;
 let carryOn = false;
+let qTotal = 1, qIndex = 0, continuing = false;   // أسئلة الجولة
 
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 
@@ -316,6 +337,7 @@ function renderTensBlocks(rods, highlightNew) {
 }
 
 function setStepLine(text) {
+  if (qTotal > 1 && roundCounted) text = `السؤال ${toArabicNumber(qIndex)} من ${toArabicNumber(qTotal)} • ` + text;
   const el = document.getElementById('problem');
   el.innerHTML = '';
   const div = document.createElement('div');
@@ -349,6 +371,7 @@ function numChoices() { return +document.getElementById('numChoices').value; }
 // ---------- سير الجولة ----------
 function startRound(ctx, counted) {
   roundCounted = counted;
+  if (counted) qIndex++;
   [a, b] = genPair();
   onesSum = (a % 10) + (b % 10);
   needCarry = onesSum >= 10;
@@ -467,12 +490,44 @@ function finish(correct, message) {
   tensCell = toArabicNumber(Math.floor(total / 10));
   onesCell = toArabicNumber(total % 10);
   renderProblem();
+  const name = document.getElementById('studentSelect').value;
+  const more = roundCounted && qIndex < qTotal;
   game.finishRound(correct, {
     counted: roundCounted,
     message: correct ? undefined : message,
     delay: 2500,
   });
+  if (more) {
+    // نفس الطالب يكمل بقية أسئلة الجولة بعد أن ينتقل الـ shell للطالب التالي
+    setTimeout(() => {
+      const sel = document.getElementById('studentSelect');
+      if (!name || ![...sel.options].some(o => o.value === name)) return;
+      sel.value = name;
+      continuing = true;
+      document.getElementById('startBtn').click();
+      continuing = false;
+    }, 2650);
+  }
 }
+
+/* حفظ إعدادات اللعبة بين الزيارات */
+(function persistSettings() {
+  const KEY = 'regrouping_addition_settings';
+  const ids = ['mode', 'numChoices', 'perRound', 'timerInput'];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* ignore */ }
+  ids.forEach(id => { const el = document.getElementById(id); if (el && saved[id] !== undefined) el.value = saved[id]; });
+  const st = document.getElementById('stepped'); if (st && saved.stepped !== undefined) st.checked = !!saved.stepped;
+  const save = () => {
+    const o = {}; ids.forEach(id => { const el = document.getElementById(id); if (el) o[id] = el.value; });
+    o.stepped = document.getElementById('stepped').checked;
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
+  };
+  [...ids, 'stepped'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', save); });
+  const tn = document.getElementById('toggleNums');
+  if (tn) tn.addEventListener('click', () => setTimeout(() => window.updateResultsTable(), 0));
+  window.updateResultsTable();
+})();
 </script>
 </body>
 </html>
