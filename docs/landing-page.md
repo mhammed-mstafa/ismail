@@ -132,3 +132,12 @@ its persistence, island click navigation, no console errors. It exits with code 
 
 `.index-d.html` (theatre stage) and `.index-e.html` (geometric poster) are two alternative designs that were built
 from the same content. They are not linked and not maintained; delete them freely.
+
+## Site structure (hub)
+
+- `index.html` is now a two-card hub: **الألعاب** (`games.html`) and **برامج الشرح** (`explainers.html`).
+- `games.html` is the former landing page (sea map with all game islands, "try it yourself", podium). It has a "الرئيسية" button.
+  New island: `pages/lock-battle-times.html` (Lock Battle, multiplication).
+- `explainers.html` lists the explainer programs: `pages/explain-add-sub.html` and `pages/explain-multiplication.html`
+  (standalone pages, own chrome, link back to `explainers.html`).
+- `tools/check-landing.js` still targets the map: point it at `games.html`.
