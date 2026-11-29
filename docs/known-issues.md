@@ -4,11 +4,9 @@ Things an engineer or an AI should know before changing the project. Remove an e
 
 ## Open
 
-- **ElevenLabs API key is in the browser code** ([common.js](../common.js), `ELEVENLABS_API_KEY`, plus two old
-  keys in comments) and in git history. The owner decided to leave it (personal experimental site). Anyone who
-  opens the site can read it. Do not add further secrets to the repo; if the site ever becomes public, revoke
-  the keys and move the call behind a proxy.
-- **Speech needs network and a valid key.** If the request fails, the game continues silently (error in console).
+- **Speech.** The default is the browser's speechSynthesis (ar-SA) through [js/speech.js](../js/speech.js); no key is needed.
+  An optional ElevenLabs key can be stored in the teacher's own browser from `settings.html` (localStorage
+  `elevenlabs_api_key`). Never put a key in the repo. Old keys that were once in `common.js` are still in git history and must be treated as exposed: revoke them in ElevenLabs.
 - **No automated test suite**; verification is the browser scenario described in [testing.md](testing.md)
   (games) and `tools/check-landing.js` (landing page).
 - **Landing-page sounds need a first tap/click/key** (browser autoplay rule), so the island "pop" sounds on first

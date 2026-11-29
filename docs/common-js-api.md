@@ -58,6 +58,6 @@ directly.
 
 ## Speech
 
-- `speak(text, voiceId?)` — plays `text` through ElevenLabs text-to-speech if `soundOn`; needs a network and
-  `<audio id="player">`. `generateVoice(text, voiceId)` is the underlying call. See [known-issues.md](known-issues.md)
-  about the API key.
+- `speak(text, voiceId?)` — speaks `text` if `soundOn`, through `window.PlatformSpeech` ([js/speech.js](../js/speech.js), loaded by the shell):
+  browser speechSynthesis in Arabic (ar-SA) by default, ElevenLabs only when a key is stored in the browser (`settings.html`),
+  with an automatic fallback to the browser voice if that request fails. `voiceId` only applies to ElevenLabs. There is no key in the code; see [known-issues.md](known-issues.md).

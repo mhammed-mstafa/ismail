@@ -60,6 +60,7 @@ Ranking: `score = ok − 0.5 × bad`; ties broken by lower total time, then name
 | `equations.html` | multiple choice | Solve equations or classify equation vs. algebraic expression; persistent used-questions store. |
 | `math-operations.html` | multiple choice | Add/subtract with/without carrying; vertical or horizontal layout. |
 | `regrouping-addition.html` | custom interaction | Two-digit addition with regrouping, step by step: ones, animated base-ten regroup (10 ones merge into a rod), tens, total; optional direct single-answer mode. Prefix `regrouping_addition`. |
+| `lock-battle.html` | standalone (own chrome) | "حجر ورقة مقص: معركة الأقفال" team battle on four lessons (addition and subtraction, with and without regrouping/borrowing), two teams, avatars, stepped rebuild, ar-SA voice, podium. Self-contained single file (inline cartoon assets); not built on GameShell and keeps no data in localStorage. Marked with `<meta name="platform-standalone">` so `tools/check-games.js` skips it. |
 | `multi-tables.html` | multiple choice | Pick multiplication tables 2–12 or 1×2 / 2×2 digit modes. |
 | `counting-money.html` | custom interaction | Tap Saudi riyal notes/coins to reach a target amount. |
 | `rounding-cube.html` | multiple choice | Rounding to the nearest 10 / 100 / 1000. A decorative cube (`GameShell.cubeHTML`) "rolls" a question type each round: quick round, number line, spot the mistake, add-then-round, subtract-then-round, word problem. Prefix `rounding_cube`. |
