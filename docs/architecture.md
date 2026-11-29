@@ -84,3 +84,7 @@ Icons (Phosphor), animated emoji and lottie are local files; sound effects are s
 - A new game is a new file in `pages/` plus an island on the map in `index.html` — use the `new-game` skill. The game
   gets the site design from the shell + `style.css` automatically; it only sets its accent colour and emoji.
 - Verify UI changes in a real browser — use the `verify-game` skill, `node tools/check-games.js` and [testing.md](testing.md).
+
+## Server voice proxy
+
+`api/tts.js` (Vercel serverless function, POST /api/tts) calls ElevenLabs with `ELEVENLABS_API_KEY` (Vercel env var). `js/speech.js` order: personal key in localStorage -> /api/tts -> browser speechSynthesis. Allowed voices are listed in `api/tts.js`; text is capped at 400 chars.
