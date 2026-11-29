@@ -48,7 +48,8 @@ once copied into every game and drifted apart (different bugs per page). One imp
 - Optional per-game "used questions" list (`GameShell.createUsedStore(key)`).
 
 Existing prefixes (do not rename — it would orphan saved data): `equations`, `add_minus` (math-operations),
-`mul_game` (multi-tables), `counting_money`, `rounding_cube`, `order_cube`, `order_festival`, `doubles_bingo`, `robot_rescue`.
+`mul_game` (multi-tables), `counting_money`, `rounding_cube`, `order_cube`, `order_festival`, `doubles_bingo`, `robot_rescue`,
+`regrouping_addition`.
 
 Ranking: `score = ok − 0.5 × bad`; ties broken by lower total time, then name.
 
@@ -58,6 +59,7 @@ Ranking: `score = ok − 0.5 × bad`; ties broken by lower total time, then name
 |---|---|---|
 | `equations.html` | multiple choice | Solve equations or classify equation vs. algebraic expression; persistent used-questions store. |
 | `math-operations.html` | multiple choice | Add/subtract with/without carrying; vertical or horizontal layout. |
+| `regrouping-addition.html` | custom interaction | Two-digit addition with regrouping, step by step: ones, animated base-ten regroup (10 ones merge into a rod), tens, total; optional direct single-answer mode. Prefix `regrouping_addition`. |
 | `multi-tables.html` | multiple choice | Pick multiplication tables 2–12 or 1×2 / 2×2 digit modes. |
 | `counting-money.html` | custom interaction | Tap Saudi riyal notes/coins to reach a target amount. |
 | `rounding-cube.html` | multiple choice | Rounding to the nearest 10 / 100 / 1000. A decorative cube (`GameShell.cubeHTML`) "rolls" a question type each round: quick round, number line, spot the mistake, add-then-round, subtract-then-round, word problem. Prefix `rounding_cube`. |
