@@ -90,7 +90,7 @@
   <header class="header">
     <div class="sun" aria-hidden="true"></div>
     <div class="wrap g-top">
-      <a href="${ROOT_URL}index.html" class="btn home-button"><i class="ph-bold ph-map-trifold" aria-hidden="true"></i> العودة إلى الخريطة</a>
+      <a href="${ROOT_URL}games.html" class="btn home-button"><i class="ph-bold ph-map-trifold" aria-hidden="true"></i> العودة إلى الخريطة</a>
       <div class="g-tools">
         <button type="button" id="toggleNums"></button>
         <button type="button" id="toggleSound"></button>

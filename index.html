@@ -365,6 +365,45 @@
       .pod__score { font-size: 0.9rem; }
     }
 
+  
+    /* ---------- بوابات الأقسام ---------- */
+    .hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8); margin-top: var(--s-6); position: relative; z-index: 2; }
+    .portal { --pc: var(--coral); --pcd: oklch(0.55 0.17 33);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-3);
+      padding: var(--s-12) var(--s-6) var(--s-8); background: var(--sand); color: var(--ink); text-decoration: none;
+      border: 4px solid var(--white); border-radius: 2rem; box-shadow: 0 10px 0 var(--sand-deep);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out); position: relative; }
+    .portal:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; transform: translateY(-8px); }
+    @media (hover: hover) { .portal:hover { transform: translateY(-8px); box-shadow: 0 18px 0 var(--sand-deep); } }
+    .portal:active { transform: translateY(0); box-shadow: 0 4px 0 var(--sand-deep); transition-duration: 0.1s; }
+    .portal--games { --pc: oklch(0.72 0.17 35); --pcd: oklch(0.52 0.17 33); }
+    .portal--learn { --pc: oklch(0.66 0.14 250); --pcd: oklch(0.45 0.14 255); }
+    .portal__badge { width: clamp(8rem, 16vw, 11.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--pc); border: 5px solid var(--white);
+      box-shadow: 0 8px 0 var(--pcd); display: grid; place-items: center; color: var(--white); position: relative; }
+    .portal__badge i { font-size: clamp(4rem, 8vw, 6rem); line-height: 1; }
+    .portal__badge::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 3px dashed var(--pc); opacity: 0.55; }
+    .portal__title { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); line-height: 1.15; }
+    .portal__desc { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem); color: var(--ink-soft); max-width: 28ch; font-weight: 500; line-height: 1.6; }
+    .portal__count { display: inline-flex; align-items: center; gap: var(--s-2); background: var(--white); color: var(--ink); border-radius: 999px; padding: var(--s-1) var(--s-4); font-weight: 700; font-size: 1rem; }
+    .portal__cta { margin-top: var(--s-2); display: inline-flex; align-items: center; gap: var(--s-2); background: var(--pc); color: var(--white);
+      font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; padding: var(--s-2) var(--s-8); border-radius: 999px; box-shadow: 0 5px 0 var(--pcd); }
+    .portal__cta i { transition: transform 0.3s var(--ease-out); }
+    @media (hover: hover) { .portal:hover .portal__cta i { transform: translateX(-6px); } }
+    .portal .emoji { position: absolute; inset-block-start: 1rem; inset-inline-end: 1.25rem; width: 3.5rem; height: 3.5rem; }
+    .hub-note { position: relative; z-index: 2; text-align: center; margin-top: var(--s-8); color: var(--white); font-weight: 600; opacity: 0.95; }
+    .back-row { position: relative; z-index: 2; margin-bottom: var(--s-4); }
+    @media (max-width: 40rem) {
+      .hub { grid-template-columns: 1fr; gap: var(--s-6); }
+      .portal { padding-block: var(--s-8) var(--s-6); }
+      .portal__badge { width: 7.5rem; }
+      .portal__badge i { font-size: 3.75rem; }
+    }
+    @media (min-width: 40rem) and (max-width: 62rem) { .hub { gap: var(--s-4); } .portal { padding-inline: var(--s-4); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .hub .portal { animation: portal-in 0.8s var(--ease-out) both; }
+      .js .hub .portal:nth-child(2) { animation-delay: 0.18s; }
+      @keyframes portal-in { from { opacity: 0; translate: 0 2rem; scale: 0.94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    }
   </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -407,245 +446,24 @@
 
   <main>
     <section class="sea" id="map">
-      <div class="wrap">
-        <h2 class="ribbon rise" style="--i:3">اختر اللعبة التي تريد البدء بها</h2>
-
-        <div class="map" id="mapEl">
-          <svg class="route" viewBox="0 0 1200 1350" aria-hidden="true">
-            <path d=""/>
-          </svg>
-
-          <span class="critter emoji" data-emoji="1f433" data-fallback="🐳" style="left:4%; top:64.5%" aria-hidden="true"></span>
-
-          <a class="island" style="--x:82%; --y:11%; --g:oklch(0.85 0.15 135); --i:0" href="pages/math-operations.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
-              <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
-              <path class="grass" d="M66 156C60 108 118 76 186 78c68-2 122 32 118 80-4 46-58 72-118 70C126 226 72 200 66 156z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f31f" data-fallback="🌟" aria-hidden="true"></span>
-            <span class="island__sign">العمليات الحسابية</span>
-            <span class="island__desc">تعلم الجمع والطرح بطرق ممتعة وتفاعلية</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
+      <div class="wrap" style="text-align:center">
+        <h2 class="ribbon rise" style="--i:3">اختر القسم الذي تريده</h2>
+        <div class="hub">
+          <a class="portal portal--games" href="games.html">
+            <span class="portal__badge" aria-hidden="true"><i class="ph-fill ph-game-controller"></i></span>
+            <span class="portal__title">الألعاب</span>
+            <span class="portal__desc">مسابقات وتحديات ممتعة في الجمع والطرح والضرب والأعداد، يتنافس فيها الطلاب فرقاً</span>
+            <span class="portal__count">١٢ لعبة</span>
+            <span class="portal__cta">ادخل الألعاب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
-
-          <a class="island" style="--x:50%; --y:13%; --g:oklch(0.88 0.13 105); --i:1" href="pages/multi-tables.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M20 150C16 84 96 38 190 42c88-2 164 40 160 112-4 70-80 112-164 110C100 262 24 218 20 150z"/>
-              <path class="sandbed" d="M36 152C34 96 108 58 190 62c78-2 142 36 138 98-4 58-70 92-142 90C112 248 40 208 36 152z"/>
-              <path class="grass" d="M62 152C62 110 120 80 190 80c64-2 116 28 112 74-4 44-56 70-116 68C128 220 62 196 62 152z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f525" data-fallback="🔥" aria-hidden="true"></span>
-            <span class="island__sign">جداول الضرب</span>
-            <span class="island__desc">اتقن جداول الضرب بتمارين ومسابقات مشوقة</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
+          <a class="portal portal--learn" href="explainers.html">
+            <span class="portal__badge" aria-hidden="true"><i class="ph-fill ph-chalkboard-teacher"></i></span>
+            <span class="portal__title">برامج الشرح</span>
+            <span class="portal__desc">شرح خطوة بخطوة بالصور والحركة والصوت، ثم تمرّن بنفسك</span>
+            <span class="portal__count">٢ برنامج</span>
+            <span class="portal__cta">ادخل البرامج <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
-
-          <a class="island" style="--x:18%; --y:10%; --g:oklch(0.84 0.1 175); --i:2" href="pages/equations.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M28 156C20 88 94 34 188 38c90-2 160 46 156 116-4 68-76 112-160 110C104 262 36 222 28 156z"/>
-              <path class="sandbed" d="M44 156C38 98 106 56 188 60c80-2 142 40 138 100-4 56-68 90-140 88C114 246 50 212 44 156z"/>
-              <path class="grass" d="M68 154C64 108 120 78 188 78c64-2 118 30 114 78-4 44-56 70-116 68C128 224 72 198 68 154z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f9e0" data-fallback="🧠" aria-hidden="true"></span>
-            <span class="island__sign">المعادلات والعبارات الجبرية</span>
-            <span class="island__desc">حل المعادلات وتصنيف العبارات الجبرية</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:18%; --y:36%; --g:oklch(0.87 0.12 85); --i:3" href="pages/counting-money.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M22 158C14 92 92 40 186 42c90-2 162 44 158 114-4 68-78 110-160 108C102 262 30 224 22 158z"/>
-              <path class="sandbed" d="M38 158C32 102 104 60 186 62c80-2 144 38 140 98-4 56-70 90-142 88C112 246 44 214 38 158z"/>
-              <path class="grass" d="M64 156C60 110 118 80 186 80c66-2 120 30 116 78-4 44-56 70-116 68C126 224 68 200 64 156z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f4b8" data-fallback="💸" aria-hidden="true"></span>
-            <span class="island__sign">لعبة عد النقود</span>
-            <span class="island__desc">تعلم عد النقود بطريقة ممتعة وتفاعلية</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:50%; --y:35%; --g:oklch(0.86 0.11 50); --i:4" href="pages/rounding-cube.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
-              <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
-              <path class="grass" d="M66 156C60 108 118 76 186 78c68-2 122 32 118 80-4 46-58 72-118 70C126 226 72 200 66 156z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f3af" data-fallback="🎯" aria-hidden="true"></span>
-            <span class="island__sign">بطولة مكعب التقريب</span>
-            <span class="island__desc">ارمِ المكعب وقرّب الأعداد لأقرب عشرة أو مئة أو ألف</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:82%; --y:37%; --g:oklch(0.84 0.1 235); --i:5" href="pages/order-cube.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M20 150C16 84 96 38 190 42c88-2 164 40 160 112-4 70-80 112-164 110C100 262 24 218 20 150z"/>
-              <path class="sandbed" d="M36 152C34 96 108 58 190 62c78-2 142 36 138 98-4 58-70 92-142 90C112 248 40 208 36 152z"/>
-              <path class="grass" d="M62 152C62 110 120 80 190 80c64-2 116 28 112 74-4 44-56 70-116 68C128 220 62 196 62 152z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f3b2" data-fallback="🎲" aria-hidden="true"></span>
-            <span class="island__sign">بطولة مكعب ترتيب الأعداد</span>
-            <span class="island__desc">مكعب يحدد التحدي: السابق والتالي وترتيب الأعداد</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:82%; --y:63%; --g:oklch(0.86 0.1 350); --i:6" href="pages/order-festival.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M28 156C20 88 94 34 188 38c90-2 160 46 156 116-4 68-76 112-160 110C104 262 36 222 28 156z"/>
-              <path class="sandbed" d="M44 156C38 98 106 56 188 60c80-2 142 40 138 100-4 56-68 90-140 88C114 246 50 212 44 156z"/>
-              <path class="grass" d="M68 154C64 108 120 78 188 78c64-2 118 30 114 78-4 44-56 70-116 68C128 224 72 198 68 154z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f388" data-fallback="🎈" aria-hidden="true"></span>
-            <span class="island__sign">مهرجان ترتيب الأعداد</span>
-            <span class="island__desc">أسئلة ممتعة عن العدد السابق والتالي وما بينهما</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:50%; --y:61%; --g:oklch(0.84 0.11 300); --i:7" href="pages/doubles-bingo.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M22 158C14 92 92 40 186 42c90-2 162 44 158 114-4 68-78 110-160 108C102 262 30 224 22 158z"/>
-              <path class="sandbed" d="M38 158C32 102 104 60 186 62c80-2 144 38 140 98-4 56-70 90-142 88C112 246 44 214 38 158z"/>
-              <path class="grass" d="M64 156C60 110 118 80 186 80c66-2 120 30 116 78-4 44-56 70-116 68C126 224 68 200 64 156z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f3b1" data-fallback="🎱" aria-hidden="true"></span>
-            <span class="island__sign">بينجو جمع العدد ونفسه</span>
-            <span class="island__desc">اكسب بطاقات اللوحة وأكمل خط بينجو</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:18%; --y:64%; --g:oklch(0.84 0.09 215); --i:8" href="pages/robot-rescue.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
-              <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
-              <path class="grass" d="M66 156C60 108 118 76 186 78c68-2 122 32 118 80-4 46-58 72-118 70C126 226 72 200 66 156z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f916" data-fallback="🤖" aria-hidden="true"></span>
-            <span class="island__sign">إنقاذ الروبوت حاسوب</span>
-            <span class="island__desc">ارمِ النرد وأجب لتصل مركبة الصف إلى الروبوت</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:50%; --y:88%; --g:oklch(0.83 0.13 70); --i:9" href="pages/regrouping-addition.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
-              <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
-              <path class="grass" d="M66 156C60 108 118 76 186 78c68-2 122 32 118 80-4 46-58 72-118 70C126 226 72 200 66 156z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="1f3af" data-fallback="🎯" aria-hidden="true"></span>
-            <span class="island__sign">الجمع بإعادة التجميع</span>
-            <span class="island__desc">اجمع خطوة بخطوة وأعد تجميع عشر آحاد إلى عشرة واحدة</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <a class="island" style="--x:18%; --y:88%; --g:oklch(0.82 0.12 25); --i:10" href="pages/lock-battle.html" data-island>
-            <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
-              <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
-              <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
-              <path class="grass" d="M66 156C60 108 118 76 186 78c68-2 122 32 118 80-4 46-58 72-118 70C126 226 72 200 66 156z"/>
-            </svg>
-            <span class="emoji island__emoji" data-emoji="270a" data-fallback="✊" aria-hidden="true"></span>
-            <span class="island__sign">حجر ورقة مقص: معركة الأقفال</span>
-            <span class="island__desc">فريقان يتنافسان في الجمع والطرح بإعادة التجميع والاستلاف</span>
-            <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
-          </a>
-
-          <span class="boat emoji" id="boat" data-emoji="26f5" data-fallback="⛵" aria-hidden="true"></span>
         </div>
-      </div>
-    </section>
-
-    <section class="sea harbor" id="try">
-      <div class="wrap harbor__grid">
-        <div>
-          <h2 class="reveal">جرّب بنفسك</h2>
-          <p class="harbor__lead reveal" style="--i:1">سؤال سريع من ألعاب المنصة: اختر الإجابة الصحيحة قبل أن ينتهي الوقت.</p>
-          <p class="harbor__hint reveal" style="--i:2"><i class="ph-bold ph-keyboard" aria-hidden="true"></i> يمكنك أيضًا الضغط على الأرقام ١ – ٤ من لوحة المفاتيح</p>
-        </div>
-
-        <div class="scroll reveal" style="--i:1" data-quiz role="group" aria-label="سؤال تجريبي">
-          <span class="react" data-reaction aria-hidden="true"></span>
-          <div class="scroll__top">
-            <div class="timer" data-timer role="timer" aria-label="الوقت المتبقي"><span data-time>١٢</span></div>
-            <div class="chips">
-              <span class="chip">الإجابات المتتالية <b data-streak>٠</b></span>
-              <span class="chip">النتيجة <b data-score>٠ / ٠</b></span>
-            </div>
-          </div>
-          <p class="q" data-q></p>
-          <div class="choices" data-choices role="group" aria-label="الإجابات"></div>
-          <p class="msg" data-msg aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="beach">
-      <div class="wrap">
-        <h2 class="reveal">كيف تعمل الألعاب؟</h2>
-        <ol class="steps">
-          <li class="step reveal" style="--i:0">
-            <span class="buoy" aria-hidden="true"><span>١</span></span>
-            <div>
-              <h3>أضف أسماء الطلاب</h3>
-              <p>اكتب الأسماء مرة واحدة، ثم تتناوبون على الأسئلة دورًا بدور.</p>
-            </div>
-          </li>
-          <li class="step reveal" style="--i:1">
-            <span class="buoy" aria-hidden="true"><span>٢</span></span>
-            <div>
-              <h3>سؤال ومؤقّت وصوت</h3>
-              <p>لكل سؤال مؤقّت، وصوت يقرأ الأسئلة ويشجّع الطالب.</p>
-            </div>
-          </li>
-          <li class="step reveal" style="--i:2">
-            <span class="buoy" aria-hidden="true"><span>٣</span></span>
-            <div>
-              <h3>ترتيب وفائزون</h3>
-              <p>جدول ترتيب مباشر وإعلان للفائزين، مع تصدير النتائج إلى Excel.</p>
-            </div>
-          </li>
-        </ol>
-        <p class="note reveal"><i class="ph-bold ph-device-mobile" aria-hidden="true"></i> تُحفظ أسماء الطلاب ونتائجهم على هذا الجهاز.</p>
-      </div>
-    </section>
-
-    <section class="night" id="podium">
-      <div class="night__stars" aria-hidden="true"></div>
-      <div class="wrap">
-        <span class="emoji night__deco night__deco--1" data-emoji="1f389" data-fallback="🎉" aria-hidden="true"></span>
-        <span class="emoji night__deco night__deco--2" data-emoji="2b50" data-fallback="⭐" aria-hidden="true"></span>
-        <span class="emoji night__deco night__deco--3" data-emoji="2b50" data-fallback="⭐" aria-hidden="true"></span>
-        <span class="emoji night__deco night__deco--4" data-emoji="1f389" data-fallback="🎉" aria-hidden="true"></span>
-
-        <h2 class="reveal">منصة التتويج <span class="tag">مثال توضيحي</span></h2>
-        <p class="night__lead reveal" style="--i:1">في نهاية المسابقة يُعلَن الفائزون وترتيب الطلاب أمام الفصل كله.</p>
-
-        <div class="podium" data-podium>
-          <div class="pod pod--2" style="--d:200">
-            <div class="pod__who">
-              <span class="emoji pod__medal" data-emoji="1f948" data-fallback="🥈" aria-hidden="true"></span>
-              <span class="pod__name">نور</span>
-              <span class="pod__score"><b data-count="16">١٦</b> إجابة صحيحة</span>
-            </div>
-            <div class="pod__block" aria-hidden="true">٢</div>
-          </div>
-          <div class="pod pod--1" style="--d:0">
-            <div class="pod__who">
-              <span class="emoji pod__medal" data-emoji="1f947" data-fallback="🥇" aria-hidden="true"></span>
-              <span class="pod__name">يوسف</span>
-              <span class="pod__score"><b data-count="18">١٨</b> إجابة صحيحة</span>
-            </div>
-            <div class="pod__block" aria-hidden="true">١</div>
-          </div>
-          <div class="pod pod--3" style="--d:400">
-            <div class="pod__who">
-              <span class="emoji pod__medal" data-emoji="1f949" data-fallback="🥉" aria-hidden="true"></span>
-              <span class="pod__name">مريم</span>
-              <span class="pod__score"><b data-count="14">١٤</b> إجابة صحيحة</span>
-            </div>
-            <div class="pod__block" aria-hidden="true">٣</div>
-          </div>
-        </div>
-        <div class="podium__floor" aria-hidden="true"></div>
       </div>
     </section>
   </main>
@@ -661,89 +479,19 @@
   <script src="vendor/lottie_light.min.js"></script>
   <script src="js/sfx.js"></script>
   <script src="js/animated-emoji.js"></script>
-  <script src="js/home-demo.js"></script>
   <script>
     (function () {
-      var map = document.getElementById('mapEl');
-      var boat = document.getElementById('boat');
-      var islands = Array.prototype.slice.call(document.querySelectorAll('[data-island]'));
-      var wide = window.matchMedia('(min-width: 992px)');
-      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var sfx = window.Sfx;
-
-      /* sound on/off switch */
-      var toggle = document.getElementById('sfxToggle');
+      var sfx = window.Sfx, toggle = document.getElementById('sfxToggle');
       if (sfx) sfx.bindToggle(toggle); else if (toggle) toggle.hidden = true;
-
-      /* the route is drawn from the islands' --x / --y, so adding a game needs no hand-written path */
-      function drawRoute() {
-        var svg = map.querySelector('.route'), path = svg && svg.querySelector('path');
-        if (!path || islands.length < 2) return;
-        var W = 1200, H = parseFloat(getComputedStyle(map).getPropertyValue('--map-h')) || 760;
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        var pts = islands.map(function (el) {
-          return [parseFloat(el.style.getPropertyValue('--x')) * W / 100, parseFloat(el.style.getPropertyValue('--y')) * H / 100];
-        });
-        var d = 'M' + pts[0][0].toFixed(0) + ' ' + pts[0][1].toFixed(0);
-        for (var i = 1; i < pts.length; i++) {
-          var a = pts[i - 1], b = pts[i], my = a[1] + (b[1] - a[1]) * 0.6, my2 = b[1] - (b[1] - a[1]) * 0.6;
-          d += ' C' + a[0].toFixed(0) + ' ' + my.toFixed(0) + ',' + b[0].toFixed(0) + ' ' + my2.toFixed(0) + ',' + b[0].toFixed(0) + ' ' + b[1].toFixed(0);
-        }
-        path.setAttribute('d', d);
-      }
-      drawRoute();
-
-      /* reveal on scroll (map + sections); the islands pop in one after another, with a bubble each */
-      function mapAppeared() {
-        if (calm || !sfx) return;
-        islands.forEach(function (_, i) { setTimeout(function () { sfx.pop(i); }, 320 + i * 160); });
-      }
-      var items = document.querySelectorAll('.reveal, .map, .podium');
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            e.target.classList.add('in');
-            if (e.target === map) mapAppeared();
-            io.unobserve(e.target);
-          });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-        items.forEach(function (el) { io.observe(el); });
-      } else {
-        items.forEach(function (el) { el.classList.add('in'); });
-      }
-
-      /* the boat sails to the island you point at (wide screens only) */
-      function sailTo(island) {
-        if (!wide.matches) return;
-        var w = island.offsetWidth, h = island.offsetHeight;
-        var x = island.offsetLeft - w * 0.42 - boat.offsetWidth / 2;
-        var y = island.offsetTop + h * 0.34 - boat.offsetHeight / 2; /* island is centered on left/top via translate(-50%,-50%) */
-        boat.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      }
-      islands.forEach(function (isl, i) {
-        function enter() {
-          sailTo(isl);
-          if (!sfx) return;
-          sfx.hover(i);
-          if (wide.matches && !calm) sfx.sail();
-        }
-        isl.addEventListener('pointerenter', enter);
-        isl.addEventListener('focus', function () { if (isl.matches(':focus-visible')) enter(); });
-        /* let the "go" blip finish before the page changes (only for a plain click, and only when sound can play) */
-        isl.addEventListener('click', function (e) {
+      Array.prototype.forEach.call(document.querySelectorAll('.portal'), function (a, i) {
+        a.addEventListener('pointerenter', function () { if (sfx) sfx.hover(i); });
+        a.addEventListener('click', function (e) {
           if (!sfx || !sfx.willPlay() || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          sfx.go();
-          setTimeout(function () { window.location.href = isl.href; }, 220);
+          e.preventDefault(); sfx.go();
+          setTimeout(function () { window.location.href = a.href; }, 220);
         });
       });
-      function home() { if (islands[0]) sailTo(islands[0]); }
-      window.addEventListener('resize', home);
-      window.addEventListener('load', home);
-      home();
     })();
   </script>
 </body>
-
 </html>
