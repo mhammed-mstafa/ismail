@@ -33,7 +33,9 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const SCENARIO_DIR = path.join(ROOT, '.claude', 'skills', 'verify-game');
 const GAMES = fs.readdirSync(path.join(ROOT, 'pages'))
-  .filter((f) => /^[^.].*\.html$/.test(f)).map((f) => f.replace(/\.html$/, '')).filter((g) => !only || g === only);
+  .filter((f) => /^[^.].*\.html$/.test(f))
+  .filter((f) => !fs.readFileSync(path.join(ROOT, 'pages', f), 'utf8').includes('name="platform-standalone"'))   // standalone pages (own chrome) are not GameShell games
+  .map((f) => f.replace(/\.html$/, '')).filter((g) => !only || g === only);
 if (!GAMES.length) { console.error('No game pages found' + (only ? ` matching "${only}"` : '')); process.exit(2); }
 
 let failures = 0;
