@@ -7,6 +7,8 @@ const DEFAULT_VOICE_ID = 'JBFqnCBsd6RMkjVDRZzb';
 // Only these voices can be requested through the proxy, so nobody can use the key for other voices.
 const ALLOWED_VOICES = new Set([DEFAULT_VOICE_ID, 'IES4nrmZdUBHByLBde0P']);
 const MAX_CHARS = 400;
+// Fallback key, used only when ELEVENLABS_API_KEY is not set in Vercel.
+const FALLBACK_KEY = 'sk_36cd42d7ea26c6d54775a274656117dbff24a3fdaace57e5';
 
 // Best-effort rate limits, kept in memory per serverless instance (they reset on cold start and are not shared
 // between instances, so they cap abuse but are not exact). A school may share one IP, so the per-IP limits are generous.
@@ -51,7 +53,7 @@ function originAllowed(req) {
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'method_not_allowed' }); }
   if (!originAllowed(req)) return res.status(403).json({ error: 'forbidden_origin' });
-  const key = process.env.ELEVENLABS_API_KEY;
+  const key = process.env.ELEVENLABS_API_KEY || FALLBACK_KEY;
   if (!key) return res.status(503).json({ error: 'not_configured' });
   if (!allow(clientIp(req), Date.now())) { res.setHeader('Retry-After', '60'); return res.status(429).json({ error: 'rate_limited' }); }
 
