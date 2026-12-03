@@ -794,6 +794,30 @@ body:not(.hud-on) .hud-score{opacity:0;pointer-events:none}
 .lm-settings label select{max-width:55%}
 
 </style>
+<style id="v4-hudfix">
+/* toolbar row on top, teams/scores row below, never overlapping */
+#scr-duel .duel-wrap{padding-top:max(10vh,150px)}
+#scr-select .sel-wrap{padding-top:max(3vh,64px)!important}
+body:not(.hud-on) .hud-score{opacity:0;pointer-events:none}
+#hud{flex-direction:column;align-items:center;padding:8px 8px 0;gap:8px}
+.hud-btns{position:static;order:1;justify-content:center;flex-wrap:nowrap;max-width:100%}
+.hud-score{order:2}
+@media (max-width:700px){
+ #hud{padding:6px 6px 0;gap:6px}
+ .hud-btns{gap:5px}
+ .hud-btns button{width:36px;height:36px;border-radius:10px}
+ .hud-btns svg{width:20px;height:20px}
+ .hud-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;width:100%;align-items:center}
+ .hud-score>.chip,.hud-score>.hud-round{grid-row:1}
+ .hud-score>.hud-chap-pill{grid-row:2;grid-column:1/-1;justify-self:center;max-width:96%;font-size:11px;padding:3px 10px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .chip{min-width:0;gap:6px;padding:3px 8px 3px 4px}
+ .chip>div:last-child{min-width:0}
+ .chip-av{width:30px;height:38px;flex:none}
+ .chip-name{font-size:12px;max-width:100%;white-space:normal;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .chip-pts{font-size:17px}
+ .hud-round{font-size:13px;padding:3px 7px 0}
+}
+</style>
 </head>
 <body>
 
