@@ -205,6 +205,7 @@ select{font:inherit;font-size:1.2rem;padding:8px;border-radius:12px;border:3px s
  <div class="conf" id="conf"></div>
  <div class="toast" id="toast"></div>
 </div>
+<script src="../js/speech.js"></script>
 <script>
 (function(){
 "use strict";
@@ -228,13 +229,18 @@ var sfx={click:function(){tone(520,.08)},tick:function(){tone(900,.04,'square')}
 var voiceObj=null;
 function pickVoice(){try{var v=speechSynthesis.getVoices()||[];voiceObj=v.filter(function(x){return /^ar/i.test(x.lang)})[0]||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}try{var a=document.querySelector('audio');if(a){a.onended=null;a.pause()}}catch(e){}}
 function speak(text,cb){
   stopSpeak();
   var plain=W(text).replace(/≈/g,' تقريبا ');
   var wait=Math.max(2400,plain.length*60);
-  if(!voiceOn||!window.speechSynthesis){cb&&setTimeout(cb,wait);return}
+  var PS=window.PlatformSpeech;
+  if(!voiceOn||(!PS&&!window.speechSynthesis)){cb&&setTimeout(cb,wait);return}
   var done=false;function fin(){if(done)return;done=true;cb&&cb()}
+  if(PS){
+    try{PS.speak(plain,undefined,fin);setTimeout(fin,plain.length*150+4000)}catch(e){setTimeout(fin,wait)}
+    return;
+  }
   try{var u=new SpeechSynthesisUtterance(plain);u.lang='ar-SA';if(voiceObj)u.voice=voiceObj;u.rate=.9;u.onend=fin;u.onerror=function(){setTimeout(fin,wait)};speechSynthesis.speak(u);setTimeout(function(){if(!done&&!speechSynthesis.speaking)setTimeout(fin,wait)},1500)}catch(e){setTimeout(fin,wait)}
 }
 function confetti(){var c=$('#conf');c.innerHTML='';var em=['⭐','🎉','✨','🌟','🎈','🪙'];for(var i=0;i<34;i++){var e=document.createElement('i');e.textContent=em[i%em.length];e.style.left=(Math.random()*100)+'%';e.style.animationDelay=(Math.random()*1)+'s';c.appendChild(e)}setTimeout(function(){c.innerHTML=''},4200)}
