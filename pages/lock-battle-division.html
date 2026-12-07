@@ -1976,5 +1976,36 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 window.__LB={S,mkQuestion};
 
 </script>
+<style id="v5-fit">
+/* v5: the card screen is laid out under the HUD (toolbar + team chips) and scaled to fit the screen height */
+.card-wrap{padding-top:calc(var(--hudh,130px) + 6px)!important;padding-bottom:30px!important;justify-content:safe center}
+#card3d,#power{zoom:var(--fit,1)}
+html,body{overflow:hidden}
+@media (max-height:700px){.lb-root{min-height:0}}
+</style>
+<script id="v5-fit-js">
+(()=>{
+ const root=document.documentElement;let raf=0;
+ function hudBottom(){const h=document.getElementById('hud');if(!h)return 0;let b=0;h.querySelectorAll('.hud-btns,.hud-score').forEach(e=>{const cs=getComputedStyle(e);if(cs.display==='none'||cs.opacity==='0')return;const r=e.getBoundingClientRect();if(r.height>0)b=Math.max(b,r.bottom)});return b}
+ function fit(){
+  raf=0;const w=document.getElementById('cardWrap'),c=document.getElementById('card3d'),p=document.getElementById('power');if(!w||!c||!p)return;
+  const sc=document.getElementById('scr-card');if(!sc||!sc.classList.contains('active'))return;
+  root.style.setProperty('--fit','1');
+  const hb=hudBottom();root.style.setProperty('--hudh',Math.ceil(hb)+'px');
+  const avail=innerHeight-Math.ceil(hb)-6-30;
+  const need=c.offsetHeight+p.offsetHeight+12;
+  const f=need>avail?Math.max(.45,avail/need):1;
+  root.style.setProperty('--fit',f.toFixed(3));
+  w.scrollTop=0;
+ }
+ const sched=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+ addEventListener('resize',sched);addEventListener('orientationchange',sched);
+ const mo=new MutationObserver(sched);
+ const arm=()=>{['cardFront','power'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true})});const s=document.getElementById('scr-card');if(s)mo.observe(s,{attributes:true,attributeFilter:['class']});const b=document.getElementById('hud');if(b)mo.observe(document.body,{attributes:true,attributeFilter:['class']})};
+ const noScroll=()=>{if(scrollY||scrollX)scrollTo(0,0);const w=document.getElementById('cardWrap');if(w&&getComputedStyle(root).getPropertyValue('--fit').trim()!=='0.450'&&w.scrollTop)w.scrollTop=0};
+ addEventListener('scroll',noScroll,true);
+ arm();
+})();
+</script>
 </body>
 </html>
