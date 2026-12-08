@@ -185,7 +185,26 @@
 .cdnum{font-size:clamp(4.5rem,20vw,8rem);font-weight:900;color:#ffe07a;text-shadow:0 6px 24px rgba(0,0,0,.6);animation:cdpop .8s ease}
 @keyframes cdpop{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;border-radius:16px;padding:10px 18px;z-index:60;font-weight:800;display:none}
+
+/* cinematic backdrop */
+body{background:#04050c}
+.cine{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#1d2f8f 0%,#0d1440 38%,#05061a 70%,#02030a 100%)}
+.cine .neb{position:absolute;inset:-20%;background:radial-gradient(40% 32% at 22% 28%,rgba(0,200,255,.28),transparent 70%),radial-gradient(38% 30% at 80% 22%,rgba(190,70,255,.30),transparent 70%),radial-gradient(45% 30% at 60% 78%,rgba(255,170,40,.20),transparent 70%);animation:cnDrift 40s ease-in-out infinite alternate;will-change:transform}
+.cine .ray{position:absolute;left:50%;top:-30%;width:180vmax;height:180vmax;margin-left:-90vmax;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,225,140,.10) 0deg 4deg,transparent 4deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 0%,transparent 70%);mask-image:radial-gradient(closest-side,#000 0%,transparent 70%);animation:cnSpin 240s linear infinite;will-change:transform;opacity:.7}
+.cine .st{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;background:transparent}
+.cine .st.a{box-shadow:33.1vw 97.0vh 0 0px #cfe3ff,66.6vw 4.9vh 0 0px #fff0b8,9.6vw 37.4vh 0 1px #ffffff,93.1vw 51.9vh 0 0px #ffffff,8.8vw 44.4vh 0 0px #ffffff,24.6vw 9.2vh 0 1px #cfe3ff,6.0vw 84.6vh 0 1px #ffffff,97.0vw 22.8vh 0 1px #fff0b8,59.6vw 97.0vh 0 0px #fff0b8,59.9vw 40.6vh 0 0px #ffffff,4.7vw 57.0vh 0 0px #cfe3ff,42.9vw 14.7vh 0 1px #ffffff,58.4vw 31.5vh 0 1px #fff0b8,18.5vw 10.5vh 0 1px #fff0b8,65.4vw 19.2vh 0 0px #ffffff,56.0vw 72.9vh 0 0px #fff0b8,6.1vw 63.3vh 0 0px #cfe3ff,69.6vw 54.4vh 0 0px #cfe3ff,47.6vw 59.9vh 0 0px #cfe3ff,30.6vw 25.4vh 0 0px #fff0b8,79.8vw 24.9vh 0 0px #fff0b8,30.7vw 53.7vh 0 0px #cfe3ff,74.6vw 45.9vh 0 0px #fff0b8,7.4vw 12.0vh 0 1px #cfe3ff,16.8vw 77.5vh 0 0px #ffffff,95.5vw 50.0vh 0 0px #ffffff,98.5vw 68.4vh 0 0px #fff0b8,58.6vw 80.8vh 0 0px #cfe3ff,71.1vw 35.8vh 0 1px #cfe3ff,59.3vw 81.6vh 0 0px #ffffff,86.0vw 9.5vh 0 0px #cfe3ff,71.3vw 68.0vh 0 0px #ffffff,74.8vw 71.8vh 0 0px #fff0b8,59.1vw 69.7vh 0 0px #cfe3ff,73.3vw 39.5vh 0 1px #cfe3ff,2.3vw 96.3vh 0 0px #cfe3ff,17.2vw 62.5vh 0 0px #cfe3ff,6.0vw 22.3vh 0 0px #ffffff,75.6vw 25.3vh 0 0px #cfe3ff,93.8vw 89.2vh 0 0px #ffffff,17.0vw 45.9vh 0 0px #fff0b8,28.4vw 90.4vh 0 0px #cfe3ff,88.4vw 56.3vh 0 0px #fff0b8,42.5vw 36.7vh 0 1px #cfe3ff,98.0vw 23.6vh 0 0px #ffffff,18.0vw 15.4vh 0 0px #fff0b8,23.8vw 1.2vh 0 0px #fff0b8,18.6vw 26.9vh 0 0px #ffffff,14.9vw 42.9vh 0 1px #cfe3ff,62.4vw 57.9vh 0 0px #ffffff,70.7vw 87.9vh 0 1px #fff0b8,67.0vw 69.2vh 0 1px #ffffff,46.7vw 92.1vh 0 1px #fff0b8,40.1vw 40.7vh 0 0px #cfe3ff,10.6vw 49.3vh 0 1px #cfe3ff,6.3vw 19.5vh 0 0px #ffffff,45.1vw 16.6vh 0 0px #cfe3ff,61.5vw 5.3vh 0 0px #ffffff,58.0vw 15.4vh 0 1px #ffffff,97.1vw 37.2vh 0 1px #ffffff;animation:cnTw 5s ease-in-out infinite alternate}
+.cine .st.b{box-shadow:7.2vw 89.5vh 0 0px #bfe9ff,38.5vw 15.2vh 0 1px #ffe9a3,97.8vw 35.5vh 0 1px #ffe9a3,48.5vw 12.5vh 0 0px #ffe9a3,47.7vw 49.1vh 0 0px #ffe9a3,8.7vw 14.7vh 0 0px #bfe9ff,35.0vw 75.8vh 0 0px #ffe9a3,84.8vw 70.8vh 0 0px #bfe9ff,2.3vw 21.0vh 0 1px #ffe9a3,15.0vw 70.6vh 0 1px #ffffff,77.6vw 54.0vh 0 0px #bfe9ff,88.4vw 9.3vh 0 1px #ffe9a3,53.0vw 37.5vh 0 0px #ffe9a3,79.0vw 22.8vh 0 1px #bfe9ff,79.7vw 51.4vh 0 0px #bfe9ff,22.8vw 62.7vh 0 0px #ffffff,83.7vw 41.0vh 0 1px #ffffff,20.4vw 53.0vh 0 0px #ffe9a3,74.8vw 2.9vh 0 0px #ffe9a3,48.3vw 26.5vh 0 0px #bfe9ff,61.9vw 97.9vh 0 0px #ffe9a3,82.7vw 95.9vh 0 1px #ffe9a3,97.7vw 99.7vh 0 0px #ffffff,22.5vw 10.4vh 0 0px #ffe9a3,20.1vw 34.5vh 0 0px #ffe9a3,63.9vw 92.1vh 0 1px #ffffff,49.0vw 93.1vh 0 1px #ffe9a3,81.8vw 65.8vh 0 0px #bfe9ff,12.2vw 93.1vh 0 0px #bfe9ff,76.8vw 20.4vh 0 0px #ffffff,44.4vw 80.8vh 0 1px #ffe9a3,8.8vw 82.0vh 0 1px #ffe9a3,47.4vw 41.1vh 0 1px #ffffff,74.2vw 16.2vh 0 0px #ffffff,2.8vw 15.4vh 0 1px #ffe9a3,82.5vw 67.1vh 0 0px #bfe9ff,84.6vw 61.0vh 0 0px #bfe9ff,95.9vw 35.8vh 0 0px #bfe9ff,56.1vw 13.4vh 0 0px #ffffff,81.8vw 99.4vh 0 1px #bfe9ff;animation:cnTw 7s ease-in-out -3s infinite alternate}
+.cine .moon{position:absolute;top:7vh;right:9vw;width:min(22vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe6 0%,#ffe9a8 45%,#e9b84f 100%);box-shadow:0 0 40px 12px rgba(255,214,120,.45),0 0 140px 50px rgba(255,190,80,.22);opacity:.45}
+.cine .dune{position:absolute;left:0;right:0;bottom:0;height:34vh;min-height:150px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><defs><linearGradient id='a' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23221a4d'/><stop offset='1' stop-color='%2304050c'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23140f33'/><stop offset='1' stop-color='%2304050c'/></linearGradient></defs><path d='M0 190 C180 120 300 170 480 140 C700 100 820 190 1040 150 C1220 120 1340 160 1440 130 L1440 320 L0 320Z' fill='url(%23a)' stroke='%23ffcf3f' stroke-opacity='.45' stroke-width='2'/><path d='M0 250 C200 200 380 260 620 220 C860 180 1000 270 1220 230 C1330 210 1400 230 1440 220 L1440 320 L0 320Z' fill='url(%23b)' stroke='%237fd6ff' stroke-opacity='.25' stroke-width='2'/></svg>") center bottom/100% 100% no-repeat}
+.cine .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 82%,rgba(0,0,0,.5))}
+@keyframes cnDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+@keyframes cnSpin{to{transform:rotate(360deg)}}
+@keyframes cnTw{from{opacity:.35}to{opacity:1}}
+@media (max-width:600px){.cine .ray{display:none}.cine .st.b{display:none}}
+@media (prefers-reduced-motion:reduce){.cine *{animation:none!important}}
+.xp{z-index:1;background:none!important}
 </style></head><body>
+<div class="cine" aria-hidden="true"><div class="neb"></div><div class="ray"></div><i class="st a"></i><i class="st b"></i><div class="moon"></div><div class="dune"></div><div class="vig"></div></div>
 <div class="xp" id="xp">
  <header class="xp-top">
   <button class="xbtn hidden" id="xBack" data-a="home" title="الدروس"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -238,71 +257,77 @@ function rain(n){try{for(let i=0;i<(n||30);i++){const p=document.createElement('
 /* q: [a,b] | {w:story,a,b,u,e} | {est:[a,b]} | {chk:[a,b]} | {mcq,opts,ok,why} | {talk,ans}
    rg:true → من هذا الدرس يُسأل الطالب: هل الطرح باستلاف أم بدون استلاف (الدرس ٦-٤ فما بعد) */
 const LESSONS=[
-{id:'6-1',e:'🔟',t:'طرح العشرات',img:'lock1',c:'#2fb8ff',s:'عشرات كاملة',
+{id:'6-1',bn:8,e:'🔟',t:'طرح العشرات',img:'lock1',c:'#2fb8ff',s:'عشرات كاملة',
  ex:[[50,10],[70,30]],
  check:[[60,40],[40,20],[30,10],[50,20],[80,40],[70,30]],
  book:[[40,30],[60,30],[50,30],[60,10],[60,20],[70,40],[20,10],[80,30],[70,60],[90,50],[50,40],[80,20],[90,70],[60,40],
  {w:'مع نورة ٧٠ قلمًا 🖊️ منها ٢٠ قلمًا أزرق، والباقي أقلام خضراء. فكم قلمًا أخضر مع نورة؟',a:70,b:20,u:'قلمًا أخضر',e:'🖊️'}]},
-{id:'6-2',e:'🔢',t:'الطرح بالعدّ التنازلي',img:'lock2',c:'#7dffb0',s:'نعدّ إلى الخلف',
+{id:'6-2',bn:6,e:'🔢',t:'الطرح بالعدّ التنازلي',img:'lock2',c:'#7dffb0',s:'نعدّ إلى الخلف',
  ex:[[57,3],[57,30]],
  check:[[37,2],[37,20],[69,3],[69,30]],
- book:[[24,2],[24,20],[79,3],[79,30],[96,1],[96,10],[54,3],[54,30],[61,1],[6,2],[86,3],[87,1],[78,3],[54,20],[78,30],[66,1],
+ book:[[24,2],[24,20],[79,3],[79,30],[96,1],[96,10],[54,3],[54,30],[61,1],[6,2],[68,3],[78,1],[87,30],[45,20],[87,3],[66,1],
  {w:'مع حمد ٥٧ ريالًا ومع سليمان ٥٧ ريالًا 💰 أنفق حمد ٣ ريالات، وأنفق سليمان ٢٠ ريالًا. مع مِنْهما مبلغ أكثر؟',a:57,b:3,u:'ريالًا مع حمد، وهو الأكثر',e:'💰'}]},
-{id:'6-3',e:'✋',t:'الطرح بدون استلاف',img:'lock3',c:'#ffcf3f',s:'الأحاد تكفي للطرح',
+{id:'6-3',bn:5,e:'✋',t:'الطرح بدون استلاف',img:'lock3',c:'#ffcf3f',s:'الأحاد تكفي للطرح',
  ex:[[74,51]],
  check:[[17,3],[61,50],[34,14],{talk:'أتحدّث 🤔: كيف أطرح ٦٦ − ٢٤؟',ans:'أطرح الأحاد أولًا: ٦ − ٤ = ٢ ، ثم أطرح العشرات: ٦ − ٢ = ٤ ، إذن الناتج ٤٢.'}],
  book:[[29,3],[67,5],[48,4],[54,2],[65,3],[39,12],[94,21],[55,14],[82,12],
- {w:'مع عبدالرحمن ٣٠ ريالًا 💵 اشترى قلمًا بـ ٢٠ ريالًا ودفترًا بـ ١٠ ريالات. فكم ريالًا بقي معه؟',a:30,b:20,u:'ريالات ثم يطرح ١٠ فيبقى ٠',e:'💵'}]},
-{id:'6-4',e:'🔄',t:'الطرح بالاستلاف',img:'lock0',c:'#ff6b81',s:'نستلف عشرة عند الحاجة',rg:true,
+ {w:'مع عبدالرحمن ٣٠ كرة زجاجية في حقيبة، و٢٠ كرة زجاجية في حقيبة أخرى 🔮. أعطى ١٠ كرات منها لأخيه سعود. كم كرة زجاجية بقيت مع عبدالرحمن؟ (٣٠ + ٢٠ = ٥٠ ثم نطرح ١٠)',a:50,b:10,u:'كرة زجاجية',e:'🔮'}]},
+{id:'6-4',bn:4,e:'🔄',t:'الطرح بالاستلاف',img:'lock0',c:'#ff6b81',s:'نستلف عشرة عند الحاجة',rg:true,
  ex:[[31,4]],
  check:[[31,4],[27,5],{talk:'أتحدّث 🤔: متى أحتاج إلى الاستلاف؟',ans:'أحتاج إلى الاستلاف عندما يكون رقم الأحاد في العدد المطروح منه أصغر من رقم الأحاد في العدد المطروح.'}],
- book:[[24,6],[35,9],[40,8],[56,5],[22,6],[43,3],
+ book:[[42,6],[35,9],[40,8],[56,5],[22,6],[43,3],
  {talk:'أكتب ✍️: ناتج ٢٣ − ٥ أصغر من ٢٠. كيف أعرف ذلك دون أن أطرح؟',ans:'لأن ٣ أصغر من ٥ ، فسأستلف عشرة واحدة، فتبقى عشرة واحدة فقط، فيكون الناتج ١٨ وهو أصغر من ٢٠.'}]},
-{id:'6-6',e:'1️⃣',t:'طرح عدد من رقم واحد من عدد من رقمين',img:'lock2',c:'#b28bff',s:'استلاف مع رقم واحد',rg:true,
+{id:'6-6',bn:5,e:'1️⃣',t:'طرح عدد من رقم واحد من عدد من رقمين',img:'lock2',c:'#b28bff',s:'استلاف مع رقم واحد',rg:true,
  ex:[[32,5]],
  check:[[32,5],[58,4],[26,9],{talk:'أتحدّث 🤔: كيف أستلف عشرة واحدة؟',ans:'أستلف عشرة واحدة وأحوّلها إلى ١٠ آحاد، فتنقص العشرات واحدًا وتزيد الأحاد عشرة.'}],
- book:[[27,8],[32,7],[36,5],[43,7],[74,3],[54,4],
+ book:[[27,8],[32,7],[36,5],[34,7],[74,3],[54,4],
  {mcq:'التفكير الناقد 🧠: العدد ٤٦ ، ما أكبر رقم أُحاد يمكن طرحه منه بدون استلاف؟',opts:['٤','٥','٦','٧'],ok:2,why:'لأن أحاد ٤٦ هو ٦ ، وأكبر رقم لا يحتاج استلاف هو ٦.'}]},
-{id:'6-7',e:'2️⃣',t:'طرح عددين من رقمين',img:'lock1',c:'#ffa94d',s:'استلاف مع رقمين',rg:true,
+{id:'6-7',lab:[5,6,7,8,9,10,11,12,13,'١٤أ','١٤ب'],e:'2️⃣',t:'طرح عددين من رقمين',img:'lock1',c:'#ffa94d',s:'استلاف مع رقمين',rg:true,
  ex:[[35,17]],
  check:[[35,17],[74,24],[41,16],{talk:'أتحدّث 🤔: كيف يختلف طرح ٤١ − ١٦ عن طرح ٤١ − ٦؟',ans:'كلاهما يحتاج استلاف لأن ١ أصغر من ٦ ، لكن في ٤١ − ١٦ أطرح عشرات أيضًا (١ − ١ = ٠ بعد الاستلاف).'}],
- book:[[50,24],[82,37],[73,29],[62,19],[74,18],[64,23],[87,72],[34,26],[74,36],
+ book:[[50,24],[82,37],[37,29],[26,19],[74,18],[46,23],[87,72],[34,26],[47,36],
  {mcq:'أستعمل البيانات 🐚: جمعت إيمان ١٤ صدفة، ولبنى ١٦، وكريمة ٨. إذا كانت الإجابة «إيمان» فما السؤال؟',opts:['من جمعت ١٤ صدفة؟','من جمعت ١٦ صدفة؟','من جمعت ٨ صدفات؟'],ok:0,why:'إيمان جمعت ١٤ صدفة.'},
  {mcq:'أستعمل البيانات 🐚: إذا كانت الإجابة ٢٤ فما السؤال؟',opts:['كم صدفة جمعت لبنى وكريمة معًا؟','كم صدفة جمعت إيمان؟','كم صدفة بقيت؟'],ok:0,why:'١٦ + ٨ = ٢٤.'}]},
-{id:'6-8',e:'✅',t:'التحقق من صحة ناتج الطرح بالجمع',img:'lock3',c:'#4cc4ff',s:'الجمع يتحقق من الطرح',rg:true,
+{id:'6-8',bn:8,e:'✅',t:'التحقق من صحة ناتج الطرح بالجمع',img:'lock3',c:'#4cc4ff',s:'الجمع يتحقق من الطرح',rg:true,
  ex:[{chk:[25,10]}],
  check:[{chk:[63,20]},{chk:[25,21]},{chk:[12,3]},{chk:[23,14]},{chk:[85,48]},{chk:[24,17]},{talk:'أتحدّث 🤔: لماذا أستعمل الجمع للتحقق من الطرح؟',ans:'لأن الجمع عملية عكسية للطرح: إذا كان ٢٥ − ١٠ = ١٥ فإن ١٥ + ١٠ = ٢٥.'}],
- book:[{chk:[75,30]},{chk:[60,10]},{chk:[24,5]},{chk:[75,14]},{chk:[41,26]},{chk:[74,28]},{chk:[56,28]},{chk:[56,11]},{chk:[74,13]},
+ book:[{chk:[57,30]},{chk:[60,10]},{chk:[42,5]},{chk:[75,41]},{chk:[41,26]},{chk:[74,28]},{chk:[56,28]},{chk:[56,11]},{chk:[47,31]},
  {w:'ملف البيانات 🎣: اصطاد الصياد يوم الأربعاء ٩٧ سمكة ويوم الخميس ٣٨ سمكة. كم سمكة اصطاد يوم الأربعاء أكثر من يوم الخميس؟',a:97,b:38,u:'سمكة',e:'🎣'}]},
-{id:'6-9',e:'📏',t:'تقدير ناتج الطرح',img:'lock0',c:'#7dffb0',s:'نقرّب ثم نطرح',
+{id:'6-9',bn:5,e:'📏',t:'تقدير ناتج الطرح',img:'lock0',c:'#7dffb0',s:'نقرّب ثم نطرح',
  ex:[{est:[39,31]}],
  check:[{est:[31,18]},{est:[22,14]},{est:[25,11]},{talk:'أتحدّث 🤔: كيف أقدّر ناتج ٣٩ − ٢١؟',ans:'أقرّب ٣٩ إلى ٤٠ و ٢١ إلى ٢٠ ، ثم أطرح: ٤٠ − ٢٠ = ٢٠.'}],
- book:[{est:[83,27]},{est:[92,23]},{est:[63,28]},{est:[43,22]},{est:[85,73]},{est:[54,37]},{est:[51,39]},{est:[55,26]},{est:[42,23]},
- {mcq:'التفسير الرياضي 📊: أعمار: صالح ١٣ ، ثامر ١٥ ، مازن ١٠ ، بدر ١١. من الأكبر ومن الأصغر؟ وما الفرق بينهما؟',opts:['ثامر الأكبر، مازن الأصغر، الفرق ٥','صالح الأكبر، بدر الأصغر، الفرق ٢'],ok:0,why:'١٥ − ١٠ = ٥ سنوات.'},
- {est:[24,16]}]},
+ book:[{est:[38,27]},{est:[29,23]},{est:[36,28]},{est:[43,22]},{est:[58,37]},{est:[45,37]},{est:[51,39]},{est:[55,26]},{est:[42,23]},
+ {mcq:'التفسير الرياضي 📊: أعمار: صالح ١٣ ، ثامر ١٥ ، مازن ١٠ ، بدر ١١. من الأكبر ومن الأصغر؟ وما الفرق بينهما؟',opts:['ثامر الأكبر، مازن الأصغر، الفرق ٥','صالح الأكبر، بدر الأصغر، الفرق ٢'],ok:0,why:'١٥ − ١٠ = ٥ سنوات.'}]},
 ];
 const TEST={id:'test',e:'📝',t:'اختبار الفصل',img:'badge',c:'#ffcf3f',s:'٢٧ سؤالًا شاملًا',rg:true,
  ex:[],check:[],
- book:[[80,10],[90,20],[40,20],[74,10],[75,2],[36,1],[47,32],[39,21],[55,41],[27,8],[63,5],[81,8],[70,7],[33,8],[91,9],[45,28],[59,19],[85,61],[65,47],[57,37],[34,12],[32,28],{chk:[57,30]},{est:[28,22]},{est:[33,29]},
+ book:[[80,10],[90,20],[40,20],[74,10],[75,2],[36,1],[47,23],[39,12],[55,14],[27,8],[36,5],[18,8],[30,7],[22,8],[19,9],[45,28],[59,19],[85,16],[65,47],[75,37],[43,21],[32,28],{chk:[57,30]},{est:[38,23]},{est:[33,29]},
  {w:'أحل المسألة 🐄: إذا كان خارج الحظيرة ١٨ بقرة، ثم عادت ١٠ بقرات منها إلى الحظيرة، فكم بقرة بقيت خارج الحظيرة؟',a:18,b:10,u:'بقرات',e:'🐄'},
  {w:'أحل المسألة 🍞: خبز الخبّاز ٢٤ رغيفًا، فإذا باع منها ١٥ رغيفًا، فكم رغيفًا بقي عنده؟',a:24,b:15,u:'أرغفة',e:'🍞'}]};
-const CUM={id:'cum',e:'🏆',t:'الاختبار التراكمي',img:'badge',c:'#ff6b81',s:'٨ أسئلة اختيار',
+const CUM={id:'cum',e:'🏆',t:'الاختبار التراكمي',img:'badge',c:'#ff6b81',s:'١٢ سؤالًا',
  ex:[],check:[],
  book:[
- {mcq:'١) لدى مازن ٢٩ طائرة ورقية 🪁 ولدى كريم ٩ طائرات. كم طائرة لدى مازن زيادةً عمّا لدى كريم؟',opts:['١٠','٢٠','٣٣','٤٣'],ok:1,why:'٢٩ − ٩ = ٢٠.'},
- {mcq:'٢) استغرقت رقية ٥٠ دقيقة ⏱️ في حل الواجب، واستغرقت جواهر ٢٣ دقيقة. كم دقيقة استغرقت رقية أكثر من جواهر؟',opts:['١٧','٢٧','٣٧','٧٣'],ok:1,why:'٥٠ − ٢٣ = ٢٧.'},
- {mcq:'٣) النمط: ● ■ ● ■ ● ■ ... ما الشكل رقم ١٠؟',opts:['⬡ مضلع','● دائرة','■ مربع','▲ مثلث'],ok:2,why:'الأشكال الزوجية مربعات.'},
- {mcq:'٤) شاهد مُهنَّد ١٥ عصفورًا 🐦 وشاهد فيصل ١١ عصفورًا. كم عصفورًا شاهد مهند أكثر من فيصل؟',opts:['٣','٤','٥','٦'],ok:1,why:'١٥ − ١١ = ٤.'},
- {mcq:'٥) ما الإشارة التي تجعل الجملة صحيحة؟ ٧٥ ⬜ ٦ = ٦٩',opts:['+','−','=','>'],ok:1,why:'٧٥ − ٦ = ٦٩.'},
- {mcq:'٦) مع هند ٤٤ قلمًا ✏️ ومع سارة ٣٨ قلمًا. ما مجموع أقلامهما؟',opts:['٧٢','٧٤','٨٢','٨٤'],ok:2,why:'٤٤ + ٣٨ = ٨٢.'},
- {mcq:'٧) مكتبة المدرسة 📚: قرأت رنا ٩٢ كتابًا وريما ٨٥ كتابًا. كم يزيد عدد كتب رنا عن ريما؟',opts:['٥','٦','٧','٨'],ok:2,why:'٩٢ − ٨٥ = ٧.'},
- {mcq:'٨) تدرّب رائد ٣٥ دقيقة ⚽ وتدرّب طلال ٢٧ دقيقة. كم دقيقة تدرّب رائد زيادةً عن طلال؟',opts:['٨','١٢','٦٢','١٨'],ok:0,why:'٣٥ − ٢٧ = ٨.'}]};
+ {mcq:'١) لدى مازن ٤٢ طائرة ورقية 🪁 ولدى كريم ٩ طائرات. كم طائرة لدى مازن زيادةً عمّا لدى كريم؟',opts:['٤٣','٣٣','٢٠','١٠'],ok:1,why:'٤٢ − ٩ = ٣٣.'},
+ {mcq:'٢) انظر إلى جدول الإشارات: أزرق ٩ ، أحمر ١٢ ، أسود ٧. كم طالبًا لديهم دراجات هوائية زرقاء أو حمراء؟ 🚲',opts:['١٤','١٧','١٩','٢١'],ok:3,why:'٩ + ١٢ = ٢١.'},
+ {mcq:'٣) التمثيل بالأعمدة (كتاب ص ١٦٠) يمثّل الرياضة المفضّلة. ما عدد الطلاب الذين يفضّلون رياضة السباحة؟ 🏊',opts:['٣','٤','٥','٦'],ok:0,why:'عمود السباحة يصل إلى ٣ طلاب.'},
+ {mcq:'٤) ما حلّ المسألة التالية؟ ٤١ − ٢٨',opts:['١٣','١٩','٢٣','٦٩'],ok:0,why:'٤١ − ٢٨ = ١٣.'},
+ {mcq:'٥) اختارت العنود وردة من المزهرية (الصورة في الكتاب ص ١٦٠) دون النظر إليها. أيّ مما يأتي يمكن أن يكون أكثر إمكانية؟ 🌷',opts:['زهرة أقحوان فاتحة','زهرة أقحوان داكنة','زهرة توليب','برعم وردة'],ok:2,why:'معظم زهور المزهرية من التوليب، فهي الأكثر إمكانية.'},
+ {mcq:'٦) استغرقت رقية ٥٠ دقيقة ⏱️ في حل الواجب المنزلي، بينما استغرقت جواهر ٢٣ دقيقة في حلّه. كم دقيقة استغرقت رقية أكثر من جواهر؟',opts:['١٧','٢٧','٣٧','٧٣'],ok:1,why:'٥٠ − ٢٣ = ٢٧.'},
+ {mcq:'٧) النمط: ● ■ ● ■ ● ■ ... ما الشكل رقم ١٠ إذا استمر هذا النمط؟',opts:['▲ مثلث','■ مربع','● دائرة','⬢ مسدس'],ok:1,why:'الأشكال ذات الأرقام الزوجية مربعات.'},
+ {mcq:'٨) شاهد مُهنَّد ١٥ عصفورًا 🐦 وشاهد فيصل ١١ عصفورًا. كم عصفورًا شاهد مهند أكثر من فيصل؟',opts:['٣','٤','٥','٦'],ok:1,why:'١٥ − ١١ = ٤.'},
+ {mcq:'٩) ما الإشارة التي تجعل الجملة الآتية صحيحة؟ ٧٥ ⬜ ٦ = ٦٩',opts:['−','=','<','+'],ok:0,why:'٧٥ − ٦ = ٦٩.'},
+ {mcq:'١٠) باستعمال الجدول: هند ٤٤ قلمًا ✏️ وسارة ٣٨ قلمًا. ما مجموع الأقلام لدى هند وسارة؟',opts:['٧٢ قلمًا','٧٤ قلمًا','٨٢ قلمًا','٨٤ قلمًا'],ok:2,why:'٤٤ + ٣٨ = ٨٢.'},
+ {mcq:'١١) مكتبة المدرسة 📚: قرأت رنا ٩٢ كتابًا وريما ٨٥ كتابًا. كم يزيد عدد الكتب التي قرأتها رنا على عدد الكتب التي قرأتها ريما؟',opts:['٥','٦','٧','٨'],ok:2,why:'٩٢ − ٨٥ = ٧.'},
+ {mcq:'١٢) تدرّب رائد لمدة ٣٥ دقيقة ⚽ وتدرّب طلال لمدة ٢٧ دقيقة. كم دقيقة تدرّب رائد زيادةً على طلال؟',opts:['٨','١٢','٦٢','١٨'],ok:0,why:'٣٥ − ٢٧ = ٨.'}]};
 const ALL=[...LESSONS,TEST,CUM];
 /* ---------- progress ---------- */
 const prog=JSON.parse(LS.get('ch6_prog')||'{}');
 function key(l,i){return l.id+'_'+i}
 function solved(l,i){return !!prog[key(l,i)]}
 function markSolved(l,i){prog[key(l,i)]=1;LS.set('ch6_prog',JSON.stringify(prog))}
+function lastIdx(l){let m=-1;l.book.forEach((_,i)=>{if(solved(l,i))m=i});return m}
+function startIdx(l){const n=l.book.length;if(!n)return 0;let i=lastIdx(l)+1;if(i>=n){const f=l.book.findIndex((_,k)=>!solved(l,k));i=f<0?0:f}return i}
+function resetBook(l){l.book.forEach((_,i)=>{delete prog[key(l,i)]});LS.set('ch6_prog',JSON.stringify(prog))}
 function lessonDone(l){return l.book.length>0&&l.book.every((_,i)=>solved(l,i))}
 /* ---------- students (مشاركة الطلاب) ---------- */
 const students=JSON.parse(LS.get('ch6_students')||'[]');
@@ -410,14 +435,15 @@ function openLesson(ix){
  showTab(hasEx?'ex':(L.check.length?'pr':'bk'));
 }
 function setTabSel(w){$$('.tab').forEach(t=>t.classList.remove('on'));const m={ex:'#tabEx',pr:'#tabPr',bk:'#tabBk'};const el=$(m[w]);if(el)el.classList.add('on')}
-function qChips(arr,mode){return `<div class="chips">${arr.map((q,i)=>`<button class="chip ${solved(S.lesson,i)&&mode==='bk'?'solved':''}" data-a="pick" data-m="${mode}" data-i="${i}">${AR(i+1)}</button>`).join('')}</div>`}
+function bl(l,i){if(l.lab){const v=l.lab[i];return typeof v==='number'?AR(v):v}return AR((l.bn||1)+i)}
+function qChips(arr,mode){return `<div class="chips">${arr.map((q,i)=>`<button class="chip ${solved(S.lesson,i)&&mode==='bk'?'solved':''}" data-a="pick" data-m="${mode}" data-i="${i}">${mode==='bk'?bl(S.lesson,i):AR(i+1)}</button>`).join('')}</div>`}
 function refreshChips(){$$('.chip').forEach((c,i)=>{if(solved(S.lesson,i))c.classList.add('solved')})}
 function showTab(w){
  const L=S.lesson,b=$('#xBody');setTabSel(w);
  if(w==='ex'){runWatch(L.ex,0);return}
  const note=w==='pr'?'أسئلة «أتأكد» — أجب خطوة بخطوة ✍️':(L.id==='test'?'اختبار الفصل ص١٥٨-١٥٩ 📝':L.id==='cum'?'الاختبار التراكمي ص١٦٠-١٦١ 🏆':'أسئلة الكتاب المدرسي — اختر سؤالًا');
- b.innerHTML=`<div class="sect">${note}</div>${qChips(w==='pr'?L.check:L.book,w)}${w==='bk'?`<div class="cert" id="cert" style="display:none"><h3>🏅 شهادة المتفوق 🏅</h3><div class="cname">أحسنت! أتممت ${L.id.startsWith('6')?'الدرس '+AR(L.id):L.t} بنجاح 🎉</div><div class="csig">معلم الرياضيات: اسماعيل مصطفى عامر ✍️</div></div>`:''}<div id="stageBox"></div>`;
- runTry(w==='pr'?L.check:L.book,0,w);
+ b.innerHTML=`<div class="sect">${note}</div>${qChips(w==='pr'?L.check:L.book,w)}${w==='bk'?`<div style="text-align:center;margin:6px 0"><button class="big sm alt" data-a="restart">🔄 ابدأ من جديد</button></div>`:''}${w==='bk'?`<div class="cert" id="cert" style="display:none"><h3>🏅 شهادة المتفوق 🏅</h3><div class="cname">أحسنت! أتممت ${L.id.startsWith('6')?'الدرس '+AR(L.id):L.t} بنجاح 🎉</div><div class="csig">معلم الرياضيات: اسماعيل مصطفى عامر ✍️</div></div>`:''}<div id="stageBox"></div>`;
+ runTry(w==='pr'?L.check:L.book,w==='bk'?startIdx(L):0,w);
 }
 /* ---------- stage shell ---------- */
 function stageShell(){
@@ -624,6 +650,7 @@ root.addEventListener('click',e=>{
  if(a==='pick'){Snd.click();runTry(b.dataset.m==='pr'?S.lesson.check:S.lesson.book,+b.dataset.i,b.dataset.m);return}
  if(a==='wnext'){Snd.click();runWatch(S.lesson.ex,+b.dataset.i);return}
  if(a==='replay'){Snd.pop();runWatch(S.lesson.ex,+b.dataset.i);return}
+ if(a==='restart'){Snd.click();resetBook(S.lesson);showTab('bk');return}
  if(a==='share'){Snd.click();startShare();return}
  if(a==='unshare'){Snd.click();sv.name=null;const bb=$('.stu-bar');if(bb)bb.remove();return}
 });
