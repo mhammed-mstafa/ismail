@@ -141,6 +141,7 @@
     .island__shape .grass { fill: var(--g); }
     .island > :not(svg) { position: relative; z-index: 1; }
     .island__emoji { position: absolute !important; z-index: 2 !important; inset-block-start: -2%; inset-inline-end: 8%; width: clamp(3rem, 7cqw, 6.5rem); height: clamp(3rem, 7cqw, 6.5rem); }
+    .island__emoji--img { object-fit: contain; filter: drop-shadow(0 6px 8px rgba(80,50,0,.35)); }
     .island__sign { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.3rem, 2.5cqw, 2.5rem); line-height: 1.2; text-wrap: balance; }
     .island__desc { font-size: clamp(0.95rem, 1.4cqw, 1.4rem); line-height: 1.5; color: var(--ink-soft); font-weight: 500; }
     .island__cta {
@@ -652,7 +653,7 @@
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
               <path class="grass" d="M66 156C60 108 118 76 186 78c68-2 122 32 118 80-4 46-58 72-118 70C126 226 72 200 66 156z"/>
             </svg>
-            <span class="emoji island__emoji" data-emoji="1f4b0" data-fallback="💰" aria-hidden="true"></span>
+            <img class="island__emoji island__emoji--img" src="imgs/emoji/treasure-chest.webp" alt="" width="384" height="384" loading="lazy" decoding="async" aria-hidden="true">
             <span class="island__sign">كنوز الطرح</span>
             <span class="island__desc">فريقان يتنافسان لفتح الصناديق الغامضة بحل مسائل الطرح والاستلاف</span>
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
