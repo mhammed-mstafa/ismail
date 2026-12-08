@@ -1819,7 +1819,7 @@ if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 const LBV={off:(function(){try{return localStorage.getItem('lb_voice_off')==='1'}catch(e){return false}})()};
 function speak(text){text=String(text).replace(/[⁦⁩‎]/g,'');if(LBV.off)return;try{if(window.PlatformSpeech){window.PlatformSpeech.speak(text);return}if(!('speechSynthesis' in window))return;if(!AR_VOICE)pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(AR_VOICE)u.voice=AR_VOICE;u.lang='ar-SA';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 function showCard(from){
- const {card:c,lock:L}=S.cur,T=TYPES[c.type];
+ const {card:c,lock:L}=S.cur,T=TYPES[c.type]||{n:c.type||'سؤال',i:'📘',c:'#38bdf8'};
  show('card');$('#cardWrap').scrollTop=0;
  $('#cardFront').innerHTML=`<div class="cf-head" style="--tc:${T.c}"><div class="cf-type"><span>${T.i}</span>${T.n}</div><div class="cf-lock" style="--lc:${L.c}"><img decoding="async" src="${ASSET['lock'+L.i]}" alt=""></div></div>
  <div class="cf-lesson">${(()=>{
@@ -2141,6 +2141,15 @@ window.__LB={S,run,show,duelSeq,locksSeq,drawCard,setupSelect,introSeq,selectSeq
 #card3d,#power{zoom:var(--fit,1)}
 html,body{overflow:hidden}
 @media (max-height:700px){.lb-root{min-height:0}}
+</style>
+<style id="v6-livefixes">
+/* v6 (Dec 8, live class fixes): names under fighters reachable, player-panel portraits uncropped, duel scrolls when tall */
+#scr-duel .duel-wrap{position:relative!important;inset:auto!important;min-height:100%;height:auto!important;justify-content:flex-start!important;padding:max(10vh,150px) 2vw 70px!important}
+#scr-duel .duel-stage{flex:0 0 auto!important}
+#scr-duel .fighter{height:auto!important;min-height:0!important}
+#scr-duel .duel-center{height:auto!important}
+.slot-av{height:auto!important;min-height:0!important;aspect-ratio:.62!important}
+.slot-av .avimg{position:static!important;width:100%!important;height:100%!important;object-fit:contain!important}
 </style>
 <script id="v5-fit-js">
 (()=>{

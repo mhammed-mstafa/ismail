@@ -1983,6 +1983,15 @@ window.__LB={S,mkQuestion};
 html,body{overflow:hidden}
 @media (max-height:700px){.lb-root{min-height:0}}
 </style>
+<style id="v6-livefixes">
+/* v6 (Dec 8, live class fixes): names under fighters reachable, player-panel portraits uncropped, duel scrolls when tall */
+#scr-duel .duel-wrap{position:relative!important;inset:auto!important;min-height:100%;height:auto!important;justify-content:flex-start!important;padding:max(10vh,150px) 2vw 70px!important}
+#scr-duel .duel-stage{flex:0 0 auto!important}
+#scr-duel .fighter{height:auto!important;min-height:0!important}
+#scr-duel .duel-center{height:auto!important}
+.slot-av{height:auto!important;min-height:0!important;aspect-ratio:.62!important}
+.slot-av .avimg{position:static!important;width:100%!important;height:100%!important;object-fit:contain!important}
+</style>
 <script id="v5-fit-js">
 (()=>{
  const root=document.documentElement;let raf=0;
