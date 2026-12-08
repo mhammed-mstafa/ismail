@@ -900,7 +900,7 @@ body:not(.hud-on) .hud-score{opacity:0;pointer-events:none}
   <div class="lm-settings">
     <label>عدد الخيارات: <select id="setChoices"><option value="2">٢</option><option value="3" selected>٣</option><option value="4">٤</option></select></label>
     <label>عدد الأسئلة في الجولة: <select id="setPerRound"><option value="1" selected>١</option><option value="2">٢</option><option value="3">٣</option><option value="4">٤</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option><option value="8">٨</option><option value="9">٩</option><option value="10">١٠</option></select></label>
-    <label>زمن السؤال (ث): <select id="setTime"><option value="0">بدون وقت</option><option value="10">١٠</option><option value="20">٢٠</option><option value="30">٣٠</option><option value="60" selected>٦٠</option><option value="120">١٢٠</option></select></label>
+    <label>زمن السؤال (ث): <select id="setTime"><option value="0">بدون وقت</option><option value="10">١٠</option><option value="20">٢٠</option><option value="30">٣٠</option><option value="60" selected>٦٠</option><option value="120">١٢٠</option></select> <input type="number" id="setTimeCustom" min="3" max="3600" placeholder="أو اكتب أنت" style="width:110px"></label>
     <label><input type="checkbox" id="setStepped" checked> خطوة بخطوة (آحاد ← عشرات ← ناتج)</label>
   </div>
   <div class="lm-scroll-area" id="lmList"></div>
@@ -1492,6 +1492,7 @@ function stepAnswer(v,btn){
  const C=S.cur;if(C.stage!=='main'&&C.stage!=='steal')return;
  const q=C.qs[C.qIndex],st=q.steps[C.stepIndex];
  Timer.stop();
+ if(v===-999&&C.stage==='steal'){noWinner();return}
  if(v===st.ans){
   if(btn){btn.classList.add('right');const b=center(btn);FX.confetti(b.x,b.y,60);FX.burst(b.x,b.y,{n:30,colors:['#7dffb0','#fff','#ffe27a']})}
   Snd.correct();speak('أحسنت يا '+S.players[C.ans].hero+'!');
@@ -1510,13 +1511,21 @@ function stepAnswer(v,btn){
   if(C.stage==='main'){
    C.stage='steal';C.ans=1-C.ans;C.reward=PTS.steal;Snd.steal();flash(.25);
    renderStatus(`<div class="steal">⚡ فرصة السرقة! ${esc(S.players[C.ans].name)} يمكنه خطف النقاط</div>`);
-   Timer.start(Math.min(S.set.time||30,30),()=>stepAnswer(-999,null));
+   Timer.start(S.set.time,()=>stepAnswer(-999,null));
   }else{
    $$('#cfAns .opt').forEach(b=>{if(+b.dataset.v===st.ans)b.classList.add('right');b.disabled=true});
    toast('❌ الإجابة الصحيحة باللون الأخضر');
    setTimeout(nextQuestion,1400);
   }
  }
+}
+function noWinner(){
+ const C=S.cur;C.stage='done';Timer.stop();
+ $$('#cfAns .opt').forEach(b=>{b.disabled=true});
+ $('#power').innerHTML=`<div class="result bad">⏰ انتهى الوقت للفريقين... انتهت الجولة بدون فائز</div><div class="next-row"><button class="btn-gold" id="btnNext">⚔️ جولة جديدة</button><button class="btn-ghost" id="btnLB2">🏆 لوحة المتصدرين</button></div>`;
+ $('#btnNext').onclick=()=>{if(S.busy)return;S.round++;run(duelSeq)};$('#btnLB2').onclick=openLB;
+ speak('انتهى الوقت للفريقين، انتهت الجولة بدون فائز');
+ setTimeout(()=>$('#power').scrollIntoView({behavior:'smooth',block:'end'}),300);
 }
 function nextQuestion(){
  const C=S.cur;C.qIndex++;
@@ -1653,7 +1662,7 @@ function renderLessonsModal(){
  $('#lmSelectedCount').textContent = AR(tempLessons.size);
  const sc=$('#setChoices');if(sc)sc.value=S.set.choices;
  const pr=$('#setPerRound');if(pr)pr.value=S.set.perRound;
- const tm=$('#setTime');if(tm)tm.value=S.set.time;
+ const tm=$('#setTime');if(tm){tm.value=S.set.time;const tc=$('#setTimeCustom');if(tc)tc.value=(tm.value===String(S.set.time)||!S.set.time)?'':S.set.time}
  const st=$('#setStepped');if(st)st.checked=S.set.stepped;
 }
 
@@ -1681,7 +1690,7 @@ function saveLessonsSelection(){
  S.selectedLessons = new Set(tempLessons);
  S.set.choices=+($('#setChoices')?.value||3);
  S.set.perRound=+($('#setPerRound')?.value||1);
- S.set.time=+($('#setTime')?.value||60);
+ {const cv=+($('#setTimeCustom')?.value||0);S.set.time=(cv>=3)?Math.min(cv,3600):+($('#setTime')?.value||0)}
  S.set.stepped=!!($('#setStepped')?.checked);
  rebuildDeck();
  $('#lessonsModal').classList.remove('on');

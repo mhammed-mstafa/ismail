@@ -1657,13 +1657,15 @@ function renderAnswerArea(){
   box.innerHTML=`<div class="opts">${C.order.map((oi,j)=>`<button class="opt" data-o="${oi}" style="animation-delay:${j*.08}s"><span class="L">${L[j]}</span><span>${c.o[oi]}</span></button>`).join('')}</div>`;
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.o,b));
  }
- Timer.start(C.task?60:45);
+ Timer.start(tLimit(),onTimeUp);
 }
 function renderStatus(extra=''){
  const C=S.cur,p=C.ans,P=S.players[p];
- $('#power').innerHTML=`${extra}<div class="pw-status" style="--pc:${PCOL[p]}"><div class="mini">${avImg(P.av)}</div><span>${C.task?'🎭 ينفّذ الآن:':'🎤 يجيب الآن:'}</span><span class="who">${esc(P.name)}</span><span class="pw-tag">+${AR(C.reward)}</span>${C.mode==='friend'?'<span class="pw-note">🤝 مع زميل مساعد</span>':''}${C.mode==='hint'&&C.stage==='main'?'<span class="pw-note" style="color:#ffcf3f">💡 بتلميح</span>':''}<div class="timer" id="tmr"><svg viewBox="0 0 56 56"><circle class="tb" cx="28" cy="28" r="24"/><circle class="tf" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg><b>٠</b></div></div>`;
+ $('#power').innerHTML=`${extra}<div class="pw-status" style="--pc:${PCOL[p]}"><div class="mini">${avImg(P.av)}</div><span>${C.task?'🎭 ينفّذ الآن:':'🎤 يجيب الآن:'}</span><span class="who">${esc(P.name)}</span><span class="pw-tag">+${AR(C.reward)}</span>${C.mode==='friend'?'<span class="pw-note">🤝 مع زميل مساعد</span>':''}${C.mode==='hint'&&C.stage==='main'?'<span class="pw-note" style="color:#ffcf3f">💡 بتلميح</span>':''}<label class="tset" style="margin-inline-start:8px;font-size:13px;white-space:nowrap">⏱️ الزمن <input type="number" min="3" max="3600" value="${tLimit()}" onchange="setTLimit(this.value)" style="width:58px;padding:2px 4px;border-radius:6px;text-align:center"> ث</label><div class="timer" id="tmr"><svg viewBox="0 0 56 56"><circle class="tb" cx="28" cy="28" r="24"/><circle class="tf" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg><b>٠</b></div></div>`;
 }
-const Timer={id:null,start(sec){this.stop();this.end=performance.now()+sec*1000;this.total=sec;this.last=-1;this.id=setInterval(()=>{const el=$('#tmr');if(!el)return;const left=Math.max(0,(this.end-performance.now())/1000),s=Math.ceil(left);el.querySelector('b').textContent=AR(s);el.querySelector('.tf').style.strokeDashoffset=150.8*(1-left/this.total);if(s<=5&&s>0&&s!==this.last){this.last=s;Snd.tick()}if(left<=0){this.stop();el.classList.add('up');el.querySelector('b').textContent='⏰';Snd.timeUp();toast('⏰ انتهى الوقت!')}},100)},stop(){clearInterval(this.id)}};
+function tLimit(){let v=0;try{v=+localStorage.getItem('lbTime')}catch(e){}return(v>=3&&v<=3600)?v:45}
+function setTLimit(v){v=Math.max(3,Math.min(3600,Math.round(+v||45)));try{localStorage.setItem('lbTime',v)}catch(e){}toast('⏱️ زمن السؤال: '+v+' ث')}
+const Timer={id:null,start(sec,onUp){this.stop();this.end=performance.now()+sec*1000;this.total=sec;this.last=-1;this.id=setInterval(()=>{const el=$('#tmr');if(!el)return;const left=Math.max(0,(this.end-performance.now())/1000),s=Math.ceil(left);el.querySelector('b').textContent=AR(s);el.querySelector('.tf').style.strokeDashoffset=150.8*(1-left/this.total);if(s<=5&&s>0&&s!==this.last){this.last=s;Snd.tick()}if(left<=0){this.stop();el.classList.add('up');el.querySelector('b').textContent='⏰';Snd.timeUp();toast('⏰ انتهى الوقت!');if(onUp)onUp()}},100)},stop(){clearInterval(this.id)}};
 function answer(oi,btn){
  const C=S.cur;if(C.stage!=='main'&&C.stage!=='steal')return;
  if(oi===0){btn.classList.add('right');Snd.correct();speak('أحسنت يا '+S.players[C.ans].hero+'!');const b=center(btn);FX.confetti(b.x,b.y,90);FX.burst(b.x,b.y,{n:40,colors:['#7dffb0','#fff','#ffe27a']});award(C.ans,C.reward,btn,true);finish(true,`✅ إجابة صحيحة! +${AR(C.reward)} لـ ${esc(S.players[C.ans].name)}`)}
@@ -1679,7 +1681,12 @@ function judge(ok,btn){
 function startSteal(){
  const C=S.cur;C.stage='steal';C.ans=1-C.ans;C.reward=C.task?PTS.taskSteal:PTS.steal;Snd.steal();flash(.25);
  renderStatus(`<div class="steal">⚡ فرصة السرقة! ${esc(S.players[C.ans].name)} يمكنه خطف النقاط</div>`);
- Timer.start(C.task?45:30);
+ Timer.start(tLimit(),onTimeUp);
+}
+function onTimeUp(){
+ const C=S.cur;if(!C)return;
+ if(C.stage==='main'){toast('⏰ انتهى الوقت! ينتقل السؤال للفريق الثاني',2600);startSteal()}
+ else if(C.stage==='steal'){if(!C.task)$$('#cfAns .opt').forEach(b=>{if(+b.dataset.o===0)b.classList.add('right')});finish(false,'⏰ انتهى الوقت للفريقين... انتهت الجولة بدون فائز')}
 }
 function finish(ok,msg){
  const C=S.cur;C.stage='done';Timer.stop();$$('#cfAns .opt').forEach(b=>b.disabled=true);$$('#cfAns .jb').forEach(b=>b.disabled=true);
