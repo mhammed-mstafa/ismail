@@ -154,7 +154,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
  .row2{grid-template-columns:1fr}
 }
 
-@media (max-height:520px) and (min-width:560px){
+@media (max-height:520px) and (min-width:560px),(max-height:660px) and (min-width:900px){
  #bar{padding:3px 10px}.ib{width:34px;height:34px}.ib svg{width:20px;height:20px}#ttl{font-size:16px}
  #arena{grid-template-columns:minmax(110px,150px) minmax(0,1fr) minmax(110px,150px);grid-template-areas:"pA center pB";padding:10px 8px 4px;gap:6px;flex:1}
  .tpanel{flex-direction:column;flex-wrap:nowrap;padding:12px 4px 6px;gap:4px;justify-content:center}
@@ -175,6 +175,20 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
  .pill{font-size:12px;padding:2px 10px}
  #winc{padding:8px 14px!important;gap:4px!important}#winc h2{font-size:24px!important;margin:2px 0!important}#wins{font-size:14px!important}#winc #stage .crest,#winc .crest{width:58px!important}#winc .gb{padding:6px 18px;font-size:15px}
  #whc{max-height:96vh;overflow:auto}
+}
+
+@media (max-width:860px) and (max-height:700px) and (orientation:portrait){
+ #bar{padding:3px 8px}.ib{width:34px;height:34px}.ib svg{width:20px;height:20px}
+ #arena{padding:10px 6px 4px;gap:6px}
+ .tpanel{padding:6px 4px 4px}
+ .crest{width:44px}.tpanel .tname{font-size:12px}.coin b{min-width:34px;height:34px;font-size:18px}
+ #qcard{padding:6px;gap:4px}
+ #turnb{font-size:14px;padding:2px 8px}
+ .pill{font-size:12px;padding:2px 10px}
+ #timer{width:52px}#tnum{font-size:20px}
+ .dg,.sg{height:28px;font-size:24px}.hd{font-size:11px}#board{padding:3px 8px 4px}.cdiv{top:20px}
+ .estn{min-height:22px}.msg{padding:2px 10px;font-size:13px}
+ .op{height:34px;font-size:22px}#opts{gap:5px}
 }
 
 #scene{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
