@@ -16,6 +16,7 @@
   var VOICE_NAME = 'elevenlabs_voice_id';
   var DEFAULT_VOICE_ID = 'JBFqnCBsd6RMkjVDRZzb';
   var arVoice = null;
+  var enVoice = null;
   var audioEl = null;
   var proxyDown = false; // set after a failed /api/tts so later phrases go straight to the next fallback
 
@@ -33,19 +34,22 @@
       var vs = window.speechSynthesis.getVoices();
       arVoice = vs.find(function (v) { return /^ar/i.test(v.lang) && /majed|hamed|zaid|faisal|naif|male|رجل/i.test(v.name); }) ||
                 vs.find(function (v) { return /^ar/i.test(v.lang); }) || null;
+      enVoice = vs.find(function (v) { return /^en[-_]US/i.test(v.lang) && /daniel|alex|david|guy|mark|male/i.test(v.name); }) ||
+                vs.find(function (v) { return /^en[-_]US/i.test(v.lang); }) || vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
     } catch (e) { /* ignore */ }
   }
   if ('speechSynthesis' in window) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
 
   /** Speak with the browser voice (ar-SA). Never throws. */
-  function speakBrowser(text, onend) {
+  function speakBrowser(text, onend, lang) {
     try {
       if (!text || !('speechSynthesis' in window)) return;
-      if (!arVoice) pickVoice();
+      if (!arVoice && !enVoice) pickVoice();
       window.speechSynthesis.cancel();
+      var en = lang === 'en';
       var u = new SpeechSynthesisUtterance(text);
-      if (arVoice) u.voice = arVoice;
-      u.lang = 'ar-SA'; u.rate = 0.95; u.pitch = 0.9;
+      if (en ? enVoice : arVoice) u.voice = en ? enVoice : arVoice;
+      u.lang = en ? 'en-US' : 'ar-SA'; u.rate = 0.95; u.pitch = 0.9;
       if (onend) u.onend = onend;
       window.speechSynthesis.speak(u);
     } catch (e) { /* speech is optional */ }
@@ -96,12 +100,12 @@
 
   /** speak(text, voiceId?)  voiceId only matters when a key is stored. Callers check their own sound switch first. */
   var lastWasAudio = false;
-  async function speak(text, voiceId, onend) {
+  async function speak(text, voiceId, onend, lang) {
     lastWasAudio = false;
     if (!text || !String(text).trim()) return;
     if (load(KEY_NAME)) { if (await speakEleven(text, voiceId)) { lastWasAudio = true; if (onend) audioEl.onended = onend; return; } }
     else if (await speakProxy(text, voiceId)) { lastWasAudio = true; if (onend) audioEl.onended = onend; return; }
-    speakBrowser(text, onend);
+    speakBrowser(text, onend, lang);
   }
 
   /** speakThen(text, callback, voiceId?)  speaks, then calls callback once when done (with a time-out safety net). */
@@ -117,6 +121,7 @@
     speak: speak,
     speakThen: speakThen,
     speakBrowser: speakBrowser,
+    supportsLang: true,
     hasKey: function () { return !!load(KEY_NAME); },
     getVoiceId: function () { return load(VOICE_NAME) || DEFAULT_VOICE_ID; },
     saveSettings: function (key, voiceId) { var ok = store(KEY_NAME, (key || '').trim()); store(VOICE_NAME, (voiceId || '').trim()); return ok; },
