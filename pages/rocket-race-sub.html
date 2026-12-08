@@ -187,7 +187,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .ped{position:absolute;bottom:36px;left:-10px;right:-10px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#ffe27a,#8a5a05 70%);box-shadow:0 8px 14px rgba(0,0,0,.5)}
 #fx{position:fixed;inset:0;z-index:80;pointer-events:none;width:100%;height:100%}
 #pz{position:absolute;inset:0;z-index:7;display:none;place-items:center;border-radius:20px;background:rgba(5,3,30,.78);font-size:34px;font-weight:900;color:#ffe27a}
-#pz.show{display:grid}
+#pz.show{display:grid;cursor:pointer}
 @media (max-width:760px){
  #app{padding-bottom:62px}
  #arena{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"pA pB" "kA kB" "center center";gap:10px;padding:16px 8px 8px}
@@ -776,6 +776,7 @@ $('#bSnd').onclick=()=>{Snd.on=!Snd.on;LS.set('rk_sfx_off',Snd.on?'0':'1');paint
 $('#bSet').onclick=()=>{Snd.click();openSettings()};
 $('#bNext').onclick=()=>{Snd.click();nextQuestion()};
 $('#bPause').onclick=()=>{if(S.state!=='ask')return;S.paused=!S.paused;$('#pz').classList.toggle('show',S.paused);$('#bPause').textContent=S.paused?TT().resume:TT().pause};
+$('#pz').onclick=()=>{if(S.state==='ask'&&S.paused)$('#bPause').click()};
 addEventListener('resize',fit);
 function applyLang(){
  const T=TT();const en=cfg.lang==='en';
