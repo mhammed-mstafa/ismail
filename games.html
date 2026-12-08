@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ألعاب رياضيات تفاعلية لتلاميذ المرحلة الابتدائية مع الأستاذ إسماعيل مصطفى">
+  <script>try{if(localStorage.getItem("site_theme")==="night")document.documentElement.setAttribute("data-theme","night")}catch(e){}</script>
+  <script>(function(){var K={add:"الجمع",sub:"الطرح",mul:"الضرب",div:"القسمة",num:"الأعداد والتقريب",qud:"القدرات ونافس",misc:"المنوعات"};var d=(new URLSearchParams(location.search).get("door")||"").toLowerCase();var r=document.documentElement;if(K.hasOwnProperty(d)){r.setAttribute("data-view","door");r.setAttribute("data-door",d)}else{try{var l=sessionStorage.getItem("last_door");if(l&&K.hasOwnProperty(l)&&document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname.indexOf("/pages/")>-1&&!d){location.replace("games.html?door="+l)}}catch(e){}r.setAttribute("data-view","hub")}window.DOOR_NAMES=K})()</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>الألعاب - الأستاذ إسماعيل مصطفى</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +87,7 @@
       font-size: clamp(2.9rem, 1.6rem + 4.4vw, 5.25rem); line-height: 1.15; text-wrap: balance;
       margin-bottom: var(--s-3);
     }
-    h1 .name { text-decoration: underline wavy var(--sun); text-decoration-thickness: 0.09em; text-underline-offset: 0.14em; text-decoration-skip-ink: none; }
+    h1 .name { text-decoration: none; }
     .lead { max-width: 40ch; font-size: 1.3rem; color: var(--ink-soft); margin-bottom: var(--s-6); }
 
     .porthole {
@@ -108,6 +110,76 @@
       background-size: 120px 72px;
     }
     .sea > .wrap { position: relative; }
+
+
+    /* ---------- doors (hub) ---------- */
+    html:not([data-view="door"]) #map { display: none; }
+    html[data-view="door"] #doors { display: none; }
+    .doors__lead { font-size: 1.3rem; font-weight: 500; margin-bottom: var(--s-8); color: var(--ink); position: relative; z-index: 2; }
+    .doors__grid { --gap: var(--s-6); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-10, 4rem) var(--gap); max-width: 74rem; margin-inline: auto; position: relative; z-index: 2; }
+    .door {
+      --glow: var(--sun); grid-column: span 3; justify-self: center; width: calc((200% - var(--gap)) / 3); min-width: 0; display: block; text-align: center; text-decoration: none; color: inherit;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .door:nth-child(-n+3) { grid-column: span 2; width: 100%; }
+    .door__art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; filter: drop-shadow(0 0 0.8rem var(--glow)) drop-shadow(0 0.6rem 0.5rem rgb(0 0 0 / 0.28)); transition: filter 0.25s var(--ease-out); }
+    .door__plaque {
+      display: block; margin: -0.4rem auto 0; position: relative; padding: 0.35rem 0.5rem 0.4rem; border-radius: 0.9rem;
+      background: linear-gradient(oklch(0.92 0.12 95), oklch(0.74 0.14 85)); color: oklch(0.22 0.05 70); box-shadow: 0 0.3rem 0 oklch(0.45 0.09 75);
+    }
+    .door__name { display: block; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.7rem); line-height: 1.25; }
+    .door__count { display: block; font-size: clamp(0.9rem, 1.3vw, 1.1rem); font-weight: 600; line-height: 1.4; }
+    @media (hover: hover) { .door:hover { transform: translateY(-0.5rem); } .door:hover .door__art { filter: drop-shadow(0 0 1.6rem var(--glow)) drop-shadow(0 0.8rem 0.6rem rgb(0 0 0 / 0.3)); } }
+    .door:active { transform: translateY(0.1rem); }
+    .door-back {
+      display: inline-flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; padding: 0 var(--s-5); margin-bottom: var(--s-4); position: relative; z-index: 2;
+      border-radius: 999px; text-decoration: none; font-family: var(--f-display); font-weight: 800; font-size: 1.15rem;
+      background: linear-gradient(oklch(0.92 0.12 95), oklch(0.74 0.14 85)); color: oklch(0.22 0.05 70); box-shadow: 0 0.25rem 0 oklch(0.45 0.09 75);
+    }
+    .door-back-row { display: block; }
+    /* ===== Grand hall ===== */
+    .doors { --wall-a: oklch(0.95 0.035 85); --wall-b: oklch(0.82 0.07 75); --floor-a: oklch(0.36 0.05 60); --floor-b: oklch(0.2 0.04 55); --col-a: oklch(0.55 0.1 75); --col-b: oklch(0.93 0.07 90); --halo: oklch(0.95 0.12 90 / 0.75);
+      background: radial-gradient(ellipse 60% 38% at 50% 0%, var(--halo), transparent 70%), linear-gradient(var(--wall-a), var(--wall-b)); padding-block-end: var(--s-24); }
+    html[data-theme="night"] .doors { --wall-a: oklch(0.22 0.05 270); --wall-b: oklch(0.15 0.04 265); --floor-a: oklch(0.3 0.06 265); --floor-b: oklch(0.12 0.03 265); --col-a: oklch(0.38 0.07 270); --col-b: oklch(0.62 0.1 85); --halo: oklch(0.45 0.12 275 / 0.6); }
+    .doors::before { content: ""; position: absolute; inset: 0; opacity: 1; animation: none; background-size: auto; transform: none; width: auto; height: auto;
+      background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 6 - 1px), oklch(0.5 0.08 75 / 0.14) calc(100% / 6 - 1px) calc(100% / 6)); mask-image: linear-gradient(transparent, #000 25%); -webkit-mask-image: linear-gradient(transparent, #000 25%); pointer-events: none; }
+    .doors::after { content: ""; position: absolute; inset: 0 max(0.4rem, calc(50% - 38rem)) auto; height: 100%; pointer-events: none; z-index: 1;
+      background: linear-gradient(90deg, var(--col-a), var(--col-b) 35%, var(--col-a) 75%, oklch(0.25 0.05 60)) left / clamp(1.2rem, 4vw, 3.4rem) 100% no-repeat,
+                  linear-gradient(90deg, oklch(0.25 0.05 60), var(--col-a) 25%, var(--col-b) 65%, var(--col-a)) right / clamp(1.2rem, 4vw, 3.4rem) 100% no-repeat;
+      border-radius: 0.6rem; box-shadow: none; opacity: 0.9; }
+    .door { position: relative; }
+    .door__art { -webkit-box-reflect: below 0 linear-gradient(transparent 55%, rgb(255 255 255 / 0.45)); }
+    .door::before { content: ""; position: absolute; z-index: -1; left: 14%; right: 14%; bottom: 4%; height: 62%;
+      background: linear-gradient(color-mix(in oklch, var(--glow) 75%, transparent), color-mix(in oklch, var(--glow) 25%, transparent) 55%, transparent);
+      filter: blur(1.1rem); opacity: 0.55; border-radius: 40% 40% 50% 50%; }
+    .door::after { content: ""; position: absolute; z-index: -1; left: -8%; right: -8%; bottom: 17%; height: 24%; border-radius: 50%; pointer-events: none;
+      border: 2px solid oklch(0.82 0.12 85 / 0.55); box-shadow: 0 0 0 0.7rem oklch(0.1 0.02 265 / 0), inset 0 0 0 0.6rem transparent, 0 0 1.2rem color-mix(in oklch, var(--glow) 45%, transparent);
+      background: radial-gradient(ellipse at 50% 40%, color-mix(in oklch, var(--glow) 28%, transparent), transparent 70%); outline: 1px solid oklch(0.82 0.12 85 / 0.35); outline-offset: 0.7rem; }
+    .door__plaque { margin-top: 9%; z-index: 2; }
+    .doors__grid { row-gap: clamp(3.5rem, 9vw, 8rem); padding: var(--s-12) var(--s-4) var(--s-12); border-radius: 1rem 1rem 0 0;
+      background:
+        linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.07) 48%, transparent 58%),
+        repeating-linear-gradient(0deg, transparent 0 17rem, oklch(0.8 0.12 85 / 0.18) 17rem calc(17rem + 1px)),
+        repeating-linear-gradient(62deg, transparent 0 3.2rem, rgb(255 255 255 / 0.025) 3.2rem 3.3rem),
+        linear-gradient(oklch(0.2 0.03 265), oklch(0.1 0.025 265) 60%, oklch(0.07 0.02 265));
+      box-shadow: inset 0 0.25rem 1.2rem oklch(0.85 0.14 85 / 0.45), 0 0 0 1px oklch(0.8 0.12 85 / 0.35); }
+    .doors .ribbon, .doors__lead { z-index: 2; }
+    @media (max-width: 39.99rem) { .door::before { background-size: auto, 2.2rem 2.2rem; } .doors__grid { row-gap: 3.5rem; } .doors::after { opacity: 0.7; } }
+    @media (max-width: 39.99rem) { .doors__grid { --gap: var(--s-3); grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-8); } .door, .door:nth-child(-n+3) { grid-column: span 1; width: 100%; } .door:last-child { grid-column: 1 / -1; width: calc((100% - var(--gap)) / 2); } .door__name { font-size: 1.1rem; } }
+    @media (min-width: 40rem) and (max-width: 56rem) { .doors__grid { --gap: var(--s-4); } .door__name { font-size: 1.1rem; } }
+
+    /* ---------- day / night switch ---------- */
+    .theme-toggle { display: inline-flex; direction: ltr; align-items: center; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: var(--white); box-shadow: 0 0.25rem 0 oklch(0.8 0.05 205); }
+    .theme-toggle button { all: unset; box-sizing: border-box; cursor: pointer; width: 2.75rem; height: 2.25rem; border-radius: 999px; display: grid; place-items: center; font-size: 1.25rem; color: oklch(0.45 0.04 250); }
+    .theme-toggle button[aria-pressed="true"] { background: linear-gradient(oklch(0.92 0.12 95), oklch(0.74 0.14 85)); color: oklch(0.22 0.05 70); }
+    .theme-toggle button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    html[data-theme="night"] { --sky: oklch(0.24 0.07 275); --sea: oklch(0.3 0.08 255); }
+    html[data-theme="night"] .sky { color: #fff6d6; }
+    html[data-theme="night"] .kicker, html[data-theme="night"] h1, html[data-theme="night"] .lead, html[data-theme="night"] .doors__lead,
+    html[data-theme="night"] .harbor h2, html[data-theme="night"] .harbor__lead { color: #fff6d6; }
+    html[data-theme="night"] .sun { background: #e8ecff; box-shadow: 0 0 0 1.1rem rgb(200 210 255 / 0.25), 0 0 0 2.2rem rgb(200 210 255 / 0.12); }
+    html[data-theme="night"] .cloud { opacity: 0.25; }
+    html[data-theme="night"] .sea::before { opacity: 0.35; }
 
     .ribbon {
       display: inline-block; position: relative; z-index: 2;
@@ -388,6 +460,10 @@
       <a class="brand" href="index.html" style="text-decoration:none;color:inherit"><i class="ph-fill ph-compass" aria-hidden="true"></i> منصة التعليم التفاعلي</a>
       <a class="sfx-toggle" href="index.html" style="text-decoration:none"><i class="ph-bold ph-house" aria-hidden="true"></i><span>الرئيسية</span></a>
       <button type="button" class="sfx-toggle" id="sfxToggle" aria-pressed="true"><i class="ph-bold ph-speaker-high" aria-hidden="true"></i><span data-sfx-label>الصوت: تشغيل</span></button>
+      <div class="theme-toggle" role="group" aria-label="الوضع">
+        <button type="button" data-theme-set="day" aria-pressed="true" aria-label="الوضع النهاري"><i class="ph-fill ph-sun" aria-hidden="true"></i></button>
+        <button type="button" data-theme-set="night" aria-pressed="false" aria-label="الوضع الليلي"><i class="ph-fill ph-moon" aria-hidden="true"></i></button>
+      </div>
     </div>
 
     <div class="wrap hero">
@@ -408,18 +484,56 @@
   </header>
 
   <main>
+    <section class="sea doors" id="doors">
+      <div class="wrap">
+        <h2 class="ribbon rise" style="--i:3">اختر بابك</h2>
+        <p class="doors__lead">باب لكل موضوع، وداخله ألعابه فقط</p>
+        <div class="doors__grid">
+          <a class="door" href="games.html?door=add" style="--glow:#3fe0a0" data-door-card="add">
+            <img class="door__art" src="imgs/doors/add.webp" width="420" height="630" alt="" loading="eager" decoding="async">
+            <span class="door__plaque"><span class="door__name">الجمع</span><span class="door__count" data-door-count></span></span>
+          </a>
+          <a class="door" href="games.html?door=sub" style="--glow:#ff9a5a" data-door-card="sub">
+            <img class="door__art" src="imgs/doors/sub.webp" width="420" height="630" alt="" loading="eager" decoding="async">
+            <span class="door__plaque"><span class="door__name">الطرح</span><span class="door__count" data-door-count></span></span>
+          </a>
+          <a class="door" href="games.html?door=mul" style="--glow:#6a9bff" data-door-card="mul">
+            <img class="door__art" src="imgs/doors/mul.webp" width="420" height="630" alt="" loading="eager" decoding="async">
+            <span class="door__plaque"><span class="door__name">الضرب</span><span class="door__count" data-door-count></span></span>
+          </a>
+          <a class="door" href="games.html?door=div" style="--glow:#c27cff" data-door-card="div">
+            <img class="door__art" src="imgs/doors/div.webp" width="420" height="630" alt="" loading="eager" decoding="async">
+            <span class="door__plaque"><span class="door__name">القسمة</span><span class="door__count" data-door-count></span></span>
+          </a>
+          <a class="door" href="games.html?door=num" style="--glow:#45e0f0" data-door-card="num">
+            <img class="door__art" src="imgs/doors/num.webp" width="420" height="630" alt="" loading="eager" decoding="async">
+            <span class="door__plaque"><span class="door__name">الأعداد والتقريب</span><span class="door__count" data-door-count></span></span>
+          </a>
+          <a class="door" href="games.html?door=qud" style="--glow:#ffd04a" data-door-card="qud">
+            <img class="door__art" src="imgs/doors/qud.webp" width="420" height="630" alt="" loading="eager" decoding="async">
+            <span class="door__plaque"><span class="door__name">القدرات ونافس</span><span class="door__count" data-door-count></span></span>
+          </a>
+          <a class="door" href="games.html?door=misc" style="--glow:#e8eef8" data-door-card="misc">
+            <img class="door__art" src="imgs/doors/misc.webp" width="420" height="630" alt="" loading="eager" decoding="async">
+            <span class="door__plaque"><span class="door__name">منوعات</span><span class="door__count" data-door-count></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="sea" id="map">
       <div class="wrap">
-        <h2 class="ribbon rise" style="--i:3">الألعاب: اختر اللعبة التي تريد البدء بها</h2>
+        <a class="door-back" href="games.html"><i class="ph-bold ph-arrow-right" aria-hidden="true"></i> رجوع إلى الأبواب</a>
+        <h2 class="ribbon rise" id="mapTitle" style="--i:3">الألعاب: اختر اللعبة التي تريد البدء بها</h2>
 
         <div class="map" id="mapEl">
           <svg class="route" viewBox="0 0 1200 1350" aria-hidden="true">
             <path d=""/>
           </svg>
 
-          <span class="critter emoji" data-emoji="1f433" data-fallback="🐳" style="left:4%; top:53.8%" aria-hidden="true"></span>
+          <span class="critter emoji" id="critter" data-emoji="1f433" data-fallback="🐳" style="left:4%; top:53.8%" aria-hidden="true"></span>
 
-          <a class="island" style="--x:82%; --y:6.21%; --g:oklch(0.85 0.15 135); --i:0" href="pages/math-operations.html" data-island>
+          <a class="island" style="--x:82%; --y:6.21%; --g:oklch(0.85 0.15 135); --i:0" href="pages/math-operations.html" data-island data-door="add">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -431,7 +545,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:7.41%; --g:oklch(0.88 0.13 105); --i:1" href="pages/multi-tables.html" data-island>
+          <a class="island" style="--x:50%; --y:7.41%; --g:oklch(0.88 0.13 105); --i:1" href="pages/multi-tables.html" data-island data-door="mul">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M20 150C16 84 96 38 190 42c88-2 164 40 160 112-4 70-80 112-164 110C100 262 24 218 20 150z"/>
               <path class="sandbed" d="M36 152C34 96 108 58 190 62c78-2 142 36 138 98-4 58-70 92-142 90C112 248 40 208 36 152z"/>
@@ -443,7 +557,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:18%; --y:5.61%; --g:oklch(0.84 0.1 175); --i:2" href="pages/equations.html" data-island>
+          <a class="island" style="--x:18%; --y:5.61%; --g:oklch(0.84 0.1 175); --i:2" href="pages/equations.html" data-island data-door="misc">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M28 156C20 88 94 34 188 38c90-2 160 46 156 116-4 68-76 112-160 110C104 262 36 222 28 156z"/>
               <path class="sandbed" d="M44 156C38 98 106 56 188 60c80-2 142 40 138 100-4 56-68 90-140 88C114 246 50 212 44 156z"/>
@@ -455,7 +569,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:18%; --y:18.03%; --g:oklch(0.87 0.12 85); --i:3" href="pages/counting-money.html" data-island>
+          <a class="island" style="--x:18%; --y:18.03%; --g:oklch(0.87 0.12 85); --i:3" href="pages/counting-money.html" data-island data-door="misc">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M22 158C14 92 92 40 186 42c90-2 162 44 158 114-4 68-78 110-160 108C102 262 30 224 22 158z"/>
               <path class="sandbed" d="M38 158C32 102 104 60 186 62c80-2 144 38 140 98-4 56-70 90-142 88C112 246 44 214 38 158z"/>
@@ -467,7 +581,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:17.34%; --g:oklch(0.86 0.11 50); --i:4" href="pages/rounding-cube.html" data-island>
+          <a class="island" style="--x:50%; --y:17.34%; --g:oklch(0.86 0.11 50); --i:4" href="pages/rounding-cube.html" data-island data-door="num">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -479,7 +593,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:82%; --y:18.63%; --g:oklch(0.84 0.1 235); --i:5" href="pages/order-cube.html" data-island>
+          <a class="island" style="--x:82%; --y:18.63%; --g:oklch(0.84 0.1 235); --i:5" href="pages/order-cube.html" data-island data-door="num">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M20 150C16 84 96 38 190 42c88-2 164 40 160 112-4 70-80 112-164 110C100 262 24 218 20 150z"/>
               <path class="sandbed" d="M36 152C34 96 108 58 190 62c78-2 142 36 138 98-4 58-70 92-142 90C112 248 40 208 36 152z"/>
@@ -491,7 +605,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:82%; --y:29.76%; --g:oklch(0.86 0.1 350); --i:6" href="pages/order-festival.html" data-island>
+          <a class="island" style="--x:82%; --y:29.76%; --g:oklch(0.86 0.1 350); --i:6" href="pages/order-festival.html" data-island data-door="num">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M28 156C20 88 94 34 188 38c90-2 160 46 156 116-4 68-76 112-160 110C104 262 36 222 28 156z"/>
               <path class="sandbed" d="M44 156C38 98 106 56 188 60c80-2 142 40 138 100-4 56-68 90-140 88C114 246 50 212 44 156z"/>
@@ -503,7 +617,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:28.46%; --g:oklch(0.84 0.11 300); --i:7" href="pages/doubles-bingo.html" data-island>
+          <a class="island" style="--x:50%; --y:28.46%; --g:oklch(0.84 0.11 300); --i:7" href="pages/doubles-bingo.html" data-island data-door="add">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M22 158C14 92 92 40 186 42c90-2 162 44 158 114-4 68-78 110-160 108C102 262 30 224 22 158z"/>
               <path class="sandbed" d="M38 158C32 102 104 60 186 62c80-2 144 38 140 98-4 56-70 90-142 88C112 246 44 214 38 158z"/>
@@ -515,7 +629,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:18%; --y:30.36%; --g:oklch(0.84 0.09 215); --i:8" href="pages/robot-rescue.html" data-island>
+          <a class="island" style="--x:18%; --y:30.36%; --g:oklch(0.84 0.09 215); --i:8" href="pages/robot-rescue.html" data-island data-door="misc">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -527,7 +641,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:41.48%; --g:oklch(0.83 0.13 70); --i:9" href="pages/regrouping-addition.html" data-island>
+          <a class="island" style="--x:50%; --y:41.48%; --g:oklch(0.83 0.13 70); --i:9" href="pages/regrouping-addition.html" data-island data-door="add">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -539,7 +653,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:18%; --y:41.48%; --g:oklch(0.82 0.12 25); --i:10" href="pages/lock-battle.html" data-island>
+          <a class="island" style="--x:18%; --y:41.48%; --g:oklch(0.82 0.12 25); --i:10" href="pages/lock-battle.html" data-island data-door="add">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -551,7 +665,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:82%; --y:41.48%; --g:oklch(0.85 0.13 55); --i:11" href="pages/lock-battle-times.html" data-island>
+          <a class="island" style="--x:82%; --y:41.48%; --g:oklch(0.85 0.13 55); --i:11" href="pages/lock-battle-times.html" data-island data-door="mul">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -563,7 +677,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:53.30%; --g:oklch(0.84 0.11 190); --i:12" href="pages/lock-battle-regroup.html" data-island>
+          <a class="island" style="--x:50%; --y:53.30%; --g:oklch(0.84 0.11 190); --i:12" href="pages/lock-battle-regroup.html" data-island data-door="add">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -575,7 +689,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:82%; --y:53.30%; --g:oklch(0.85 0.12 265); --i:13" href="pages/lock-battle-division.html" data-island>
+          <a class="island" style="--x:82%; --y:53.30%; --g:oklch(0.85 0.12 265); --i:13" href="pages/lock-battle-division.html" data-island data-door="div">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -587,7 +701,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:18%; --y:53.30%; --g:oklch(0.84 0.12 160); --i:14" href="pages/lock-battle-qudarat.html" data-island>
+          <a class="island" style="--x:18%; --y:53.30%; --g:oklch(0.84 0.12 160); --i:14" href="pages/lock-battle-qudarat.html" data-island data-door="qud">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -599,7 +713,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:64.69%; --g:oklch(0.86 0.12 330); --i:15" href="pages/g4-memo-challenge.html" data-island>
+          <a class="island" style="--x:50%; --y:64.69%; --g:oklch(0.86 0.12 330); --i:15" href="pages/g4-memo-challenge.html" data-island data-door="num">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -611,7 +725,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:18%; --y:64.69%; --g:oklch(0.85 0.12 90); --i:16" href="pages/lock-battle-nafs3.html" data-island>
+          <a class="island" style="--x:18%; --y:64.69%; --g:oklch(0.85 0.12 90); --i:16" href="pages/lock-battle-nafs3.html" data-island data-door="qud">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -623,7 +737,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:82%; --y:64.69%; --g:oklch(0.85 0.12 90); --i:17" href="pages/car-race-luxury-sub.html" data-island>
+          <a class="island" style="--x:82%; --y:64.69%; --g:oklch(0.85 0.12 90); --i:17" href="pages/car-race-luxury-sub.html" data-island data-door="sub">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -635,7 +749,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:76.59%; --g:oklch(0.84 0.12 30); --i:18" href="pages/tug-of-war-sub.html" data-island>
+          <a class="island" style="--x:50%; --y:76.59%; --g:oklch(0.84 0.12 30); --i:18" href="pages/tug-of-war-sub.html" data-island data-door="sub">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -647,7 +761,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:18%; --y:76.59%; --g:oklch(0.84 0.12 75); --i:19" href="pages/treasure-chests-sub.html" data-island>
+          <a class="island" style="--x:18%; --y:76.59%; --g:oklch(0.84 0.12 75); --i:19" href="pages/treasure-chests-sub.html" data-island data-door="sub">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -659,7 +773,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:82%; --y:76.59%; --g:oklch(0.85 0.13 250); --i:20" href="pages/rocket-race-sub.html" data-island>
+          <a class="island" style="--x:82%; --y:76.59%; --g:oklch(0.85 0.13 250); --i:20" href="pages/rocket-race-sub.html" data-island data-door="sub">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -671,7 +785,7 @@
             <span class="island__cta">ابدأ اللعب <i class="ph-bold ph-arrow-left" aria-hidden="true"></i></span>
           </a>
 
-          <a class="island" style="--x:50%; --y:88.43%; --g:oklch(0.86 0.13 95); --i:21" href="pages/castle-heroes.html" data-island>
+          <a class="island" style="--x:50%; --y:88.43%; --g:oklch(0.86 0.13 95); --i:21" href="pages/castle-heroes.html" data-island data-door="sub">
             <svg class="island__shape" viewBox="0 0 372 306" preserveAspectRatio="none" aria-hidden="true">
               <path class="foam" d="M24 160C14 90 90 36 186 40c92-4 168 48 160 120-6 66-78 106-160 104C102 266 34 226 24 160z"/>
               <path class="sandbed" d="M40 160C32 100 104 56 186 60c82-2 148 42 142 102-6 56-70 90-142 88C112 248 48 214 40 160z"/>
@@ -796,6 +910,52 @@
   <script src="js/sfx.js"></script>
   <script src="js/animated-emoji.js"></script>
   <script src="js/home-demo.js"></script>
+  <script>
+    /* doors: the hub shows one door per topic; ?door=KEY shows the usual island map with only that topic's islands */
+    (function () {
+      var root = document.documentElement, view = root.getAttribute('data-view'), key = root.getAttribute('data-door');
+      var all = Array.prototype.slice.call(document.querySelectorAll('[data-island]'));
+      var AR = '٠١٢٣٤٥٦٧٨٩';
+      function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[d]; }); }
+      function label(n) { return n === 1 ? 'لعبة' : n === 2 ? 'لعبتان' : ar(n) + ' ألعاب'; }
+      if (view !== 'door') {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-door-card]'), function (card) {
+          var k = card.getAttribute('data-door-card');
+          var n = all.filter(function (a) { return a.getAttribute('data-door') === k; }).length;
+          var c = card.querySelector('[data-door-count]'); if (c) c.textContent = label(n);
+          card.setAttribute('aria-label', card.querySelector('.door__name').textContent + ': ' + label(n));
+        });
+        return;
+      }
+      var keep = all.filter(function (a) { return a.getAttribute('data-door') === key; });
+      all.forEach(function (a) { if (keep.indexOf(a) < 0) a.parentNode.removeChild(a); });
+      var n = keep.length, pitch = 420, mapH = pitch * n + 260;
+      document.getElementById('mapEl').style.setProperty('--map-h', mapH);
+      keep.forEach(function (a, i) {
+        a.style.setProperty('--x', (n === 1 ? 50 : (i % 2 ? 30 : 70)) + '%');
+        a.style.setProperty('--y', ((230 + pitch * i) / mapH * 100).toFixed(2) + '%');
+        a.style.setProperty('--i', i);
+        a.addEventListener('click', function () { try { sessionStorage.setItem('last_door', key); } catch (e) {} });
+      });
+      var cr = document.getElementById('critter'); if (cr) cr.style.top = '48%';
+      var name = window.DOOR_NAMES[key];
+      document.getElementById('mapTitle').textContent = 'باب ' + name + ': اختر اللعبة';
+      document.title = 'باب ' + name + ' - الأستاذ إسماعيل مصطفى';
+    })();
+    /* day / night */
+    (function () {
+      var btns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
+      function show(t) {
+        if (t === 'night') document.documentElement.setAttribute('data-theme', 'night'); else document.documentElement.removeAttribute('data-theme');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false'); });
+      }
+      var cur = 'day'; try { cur = localStorage.getItem('site_theme') === 'night' ? 'night' : 'day'; } catch (e) {}
+      show(cur);
+      btns.forEach(function (b) { b.addEventListener('click', function () {
+        var t = b.getAttribute('data-theme-set'); show(t); try { localStorage.setItem('site_theme', t); } catch (e) {}
+      }); });
+    })();
+  </script>
   <script>
     (function () {
       var map = document.getElementById('mapEl');
